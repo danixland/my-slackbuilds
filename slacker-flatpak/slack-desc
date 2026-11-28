@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+               |-----handy-ruler------------------------------------------------------|
+slacker-flatpak: slacker-flatpak (GTK4 front-end for Flatpak)
+slacker-flatpak:
+slacker-flatpak: A GTK4/libadwaita window to search, install, update and remove
+slacker-flatpak: Flatpak applications on Slackware. It runs flatpak as the
+slacker-flatpak: desktop user, never as root. Experimental.
+slacker-flatpak:
+slacker-flatpak: Homepage: https://forge.slackware.nl/rizitis/slacker
+slacker-flatpak:
+slacker-flatpak:
+slacker-flatpak:
+slacker-flatpak:

@@ -1,0 +1,12 @@
+PRGNAM="slacker-flatpak"
+VERSION="0.14.3_beta.7"
+HOMEPAGE="https://forge.slackware.nl/rizitis/slacker"
+DOWNLOAD="https://forge.slackware.nl/rizitis/slacker/releases/download/0.14.3_beta.7/slacker-flatpak-0.14.3-source.tar.gz \
+          https://forge.slackware.nl/rizitis/slacker/releases/download/0.14.3_beta.7/vendors.tar.gz"
+MD5SUM="3c3951d7bafb286e172e923c8274b32f \
+        bb88386ac64264cc653beb1abef367e2"
+DOWNLOAD_x86_64=""
+MD5SUM_x86_64=""
+REQUIRES="flatpak"
+MAINTAINER="danix"
+EMAIL="danix@danix.xyz"

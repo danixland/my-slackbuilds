@@ -196,6 +196,12 @@ host = "forge.slackware.nl"
 gitea = "rizitis/slacker"
 use_max_tag = true
 
+[slacker-flatpak]
+source = "gitea"
+host = "forge.slackware.nl"
+gitea = "rizitis/slacker"
+use_max_tag = true
+
 ["stable-diffusion.cpp-vulkan"]
 source = "github"
 github = "leejet/stable-diffusion.cpp"

@@ -1,0 +1,9 @@
+slacker-flatpak is a GTK4/libadwaita front-end for Flatpak on
+Slackware. It searches, installs, updates and removes Flatpak
+applications. It runs flatpak as the desktop user, never as root;
+changes to the system-wide installation go through flatpak's own
+system helper and polkit rules.
+
+It is experimental upstream.
+
+Rust sources are built offline from upstream's vendored crates.
