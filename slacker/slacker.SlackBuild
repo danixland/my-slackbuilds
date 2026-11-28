@@ -1,0 +1,147 @@
+#!/bin/bash
+
+# Slackware build script for slacker
+
+# Copyright 2026 danix <danix@danix.xyz>
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cd $(dirname $0) ; CWD=$(pwd)
+
+PRGNAM=slacker
+VERSION=${VERSION:-0.14.3_beta.7}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+# Release tag is 0.14.3_beta.7, the tarballs are named 0.14.3.
+SRCVER=${VERSION%%_*}
+
+if [ -z "$ARCH" ]; then
+  case "$( uname -m )" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+       *) ARCH=$( uname -m ) ;;
+  esac
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+if [ "$ARCH" = "i586" -o "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=$ARCH -mtune=i686"
+  LIBDIRSUFFIX=""
+elif [ "$ARCH" = "x86_64" -o "$ARCH" = "aarch64" ]; then
+  SLKCFLAGS="-O2 -fPIC"
+  LIBDIRSUFFIX="64"
+else
+  SLKCFLAGS="-O2"
+  LIBDIRSUFFIX=""
+fi
+
+# Upstream ships example configs for i686 and x86_64, per release.
+case "$ARCH" in
+  i?86) CONFARCH=i686 ;;
+     *) CONFARCH=$ARCH ;;
+esac
+CONFREL=stable
+grep -q '^VERSION_CODENAME=current$' /etc/os-release && CONFREL=current
+
+set -e
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $TMP
+rm -rf $PRGNAM-$SRCVER-source
+tar xvf $CWD/$PRGNAM-cli-$SRCVER-source.tar.gz
+cd $PRGNAM-$SRCVER-source
+chown -R root:root .
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+cd slacker-cli
+CONF=CONF/etc-slacker/$CONFREL/$CONFARCH
+[ -d $CONF ] || { echo "No upstream config for $CONFREL/$CONFARCH" ; exit 1 ; }
+
+# Build offline from upstream's vendored crates (vendors.tar.gz).
+tar xf $CWD/vendors.tar.gz
+tar xf vendors/slacker-cli-*.tar.gz
+tar xf slacker-cli-vendor-*/slacker-cli-vendor-*.tar.gz
+mkdir -p .cargo
+cat slacker-cli-vendor-*/cargo-config.toml > .cargo/config.toml
+
+CFLAGS="$SLKCFLAGS" \
+CXXFLAGS="$SLKCFLAGS" \
+cargo build --frozen --release
+
+install -Dm0755 target/release/slacker $PKG/usr/bin/slacker
+strip --strip-unneeded $PKG/usr/bin/slacker
+
+mkdir -p $PKG/etc/slacker/templates
+for f in slacker.conf distro-upgrade.conf mirrors repos blacklist ; do
+  cat $CONF/$f > $PKG/etc/slacker/$f.new
+done
+echo "https://forge.slackware.nl/rizitis/slacker/wiki/Templates" \
+  > $PKG/etc/slacker/templates/Templates-howto.txt
+
+# Repository credentials are optional, keep them readable by root only.
+install -d -m0700 $PKG/etc/slacker/credentials.d
+install -m0600 CONF/README.credentials $PKG/etc/slacker/credentials.d/
+cat > $PKG/etc/slacker/credentials.cat.new <<'EOF'
+# slacker repository credentials (HTTPS Basic), optional.
+# Public Slackware mirrors need none of this.
+#
+# Per-URL catalog: any repo whose URL starts with a section prefix uses it.
+#   [https://forge.example.org/owner]
+#   username = user
+#   password = <token>
+#
+# Or a named set in credentials.d/<name>, referenced from the repos line with
+# `credentials=<name>`. Either way: chmod 600, chown root:root.
+EOF
+chmod 0600 $PKG/etc/slacker/credentials.cat.new
+
+mkdir -p $PKG/usr/man/man8
+gzip -9c man/slacker.8 > $PKG/usr/man/man8/slacker.8.gz
+
+install -Dm0644 contrib/slacker-completion.bash \
+  $PKG/usr/share/bash-completion/completions/slacker
+install -Dm0644 contrib/slacker-completion.zsh \
+  $PKG/usr/share/zsh/site-functions/_slacker
+install -Dm0644 contrib/slacker.fish \
+  $PKG/usr/share/fish/vendor_completions.d/slacker.fish
+
+mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+cp -a ../LICENSE ../NEWS ../README.md ARCHITECTURE.md \
+  $PKG/usr/doc/$PRGNAM-$VERSION
+cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+cat $CWD/doinst.sh > $PKG/install/doinst.sh
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

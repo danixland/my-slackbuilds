@@ -190,6 +190,12 @@ github = "shader-slang/slang"
 use_latest_release = true
 prefix = "v"
 
+[slacker]
+source = "gitea"
+host = "forge.slackware.nl"
+gitea = "rizitis/slacker"
+use_max_tag = true
+
 ["stable-diffusion.cpp-vulkan"]
 source = "github"
 github = "leejet/stable-diffusion.cpp"

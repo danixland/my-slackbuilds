@@ -1,0 +1,16 @@
+slacker is a Slackware package manager written in Rust. It covers the
+actions of slackpkg and adds slackpkg+ style multi-repository priority
+resolution, dependency resolution, GPG verification, pinning and
+reverting of upgrades. Packages are always applied through pkgtools.
+
+Configuration lives in /etc/slacker. The files are installed as .new
+and merged on first install, like other Slackware configs. Start with
+/etc/slacker/mirrors and /etc/slacker/repos.
+
+Optional repository credentials go in /etc/slacker/credentials.cat or
+/etc/slacker/credentials.d, see the README.credentials there.
+
+A GTK front-end is available as slacker-gui, and a Flatpak front-end
+as slacker-flatpak.
+
+Rust sources are built offline from upstream's vendored crates.
