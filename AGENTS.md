@@ -369,3 +369,20 @@ trusting them, since upstream tooling fixes can retire a false positive.
 - Action: false positive, change nothing in the SlackBuilds. Any package
   whose `doinst.sh` calls `update-desktop-database` will show it until
   sbopkglint learns about the file.
+
+### slacker, slacker-gui, slacker-flatpak: versionless vendors.tar.gz
+
+- Found: 2026-11-28 (0.14.3_beta.7)
+- Symptom: after a version bump, `sbodl` may report `md5sum matches OK`
+  for `vendors.tar.gz` with the previous release's md5, and the build
+  then fails `cargo build --frozen` on a Cargo.lock / vendor mismatch.
+- Cause: all three packages take upstream's `vendors.tar.gz` (offline
+  cargo crates for cli, gui and flatpak) as second DOWNLOAD. Its name
+  carries no version, and the sbodl cache is keyed by filename, so the
+  old release's copy is verified without downloading (same mechanism
+  as the retired opencode-bin entry).
+- Action: on every bump run `sbodl -f` once, then check the reported
+  vendors md5 differs from the previous release (upstream publishes it
+  as `vendors.md5` next to the tarball). The same md5 goes in all three
+  `.info` files. VERSION follows the release tag (`0.14.3_beta.7`); the
+  SlackBuilds derive the tarball version with `SRCVER=${VERSION%%_*}`.
