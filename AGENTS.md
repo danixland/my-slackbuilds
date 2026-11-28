@@ -335,3 +335,37 @@ trusting them, since upstream tooling fixes can retire a false positive.
   SlackBuild intentionally skips stripping (see the comment in the script).
 - Action: leave it unstripped. The `sbopkglint` failure is expected; do not
   add a strip pass to the SlackBuild.
+
+### tox-dev packages: python-sbom build hook
+
+- Found: 2026-11-28 (python3-platformdirs 4.14.9)
+- Symptom: `python3 -m build --no-isolation` stops with `ERROR Unmet
+  dependencies ... python-sbom[hatch]>=0.1.2 ... not installed`.
+- Cause: tox-dev projects started listing `python-sbom[hatch]` in
+  `[build-system] requires` and enabling its hatchling hook
+  (`build.hooks.python-sbom = {}`). The hook only writes a CycloneDX SBOM
+  into the wheel's `.dist-info`; nothing uses it at runtime. python-sbom is
+  not packaged. `--skip-dependency-check` should not help either, since
+  hatchling would still fail to load the missing hook plugin (reasoned,
+  not tested).
+- Action: strip it in the SlackBuild before building, guarded so the build
+  stops if upstream moves the lines (see python3-platformdirs):
+  `grep -q '^build\.hooks\.python-sbom' pyproject.toml` then
+  `sed -i '/"python-sbom\[hatch\]/d; /^build\.hooks\.python-sbom/d' pyproject.toml`.
+  The leftover `[tool.python-sbom]` table is inert. Expect the same in other
+  tox-dev packages (filelock, virtualenv, tox) as they adopt it; do NOT
+  package python-sbom just for this.
+
+### sbopkglint 35-desktop: intent.cache in the desktop dir
+
+- Found: 2026-11-28 (kitty, discord, lightcraft-bin, photocraft-bin,
+  megasync-bin, claude-desktop-bin; all passed this test on 2026-11-11)
+- Symptom: `sbopkglint` 35-desktop fails with "unknown file (not .desktop)
+  in desktop dir: usr/share/applications/intent.cache".
+- Cause: the file is not in the package. sbopkglint installs the package
+  into its sandbox and runs `doinst.sh`, whose `update-desktop-database`
+  now writes `intent.cache` next to `mimeinfo.cache` on -current (most
+  likely a newer desktop-file-utils in the test image).
+- Action: false positive, change nothing in the SlackBuilds. Any package
+  whose `doinst.sh` calls `update-desktop-database` will show it until
+  sbopkglint learns about the file.
