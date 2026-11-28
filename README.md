@@ -85,6 +85,7 @@ Each package lives in its own top-level subfolder:
 | aml | ✅ | ❌ | ✅ [aml](https://slackbuilds.org/repository/15.0/libraries/aml/) | 1.0.0 | 1.0.0 |
 | neatvnc | ✅ | ❌ | ❌ | 1.0.4 | 1.0.4 |
 | wayvnc | ✅ | ❌ | ❌ | 0.10.2 | 0.10.2 |
+| slacker-gui | ✅ | not tested | ❌ | 0.14.3_beta.7 | 0.14.3_beta.7 |
 | slacker-flatpak | ✅ | not tested | ❌ | 0.14.3_beta.7 | 0.14.3_beta.7 |
 | slacker | ✅ | not tested | ❌ | 0.14.3_beta.7 | 0.14.3_beta.7 |
 

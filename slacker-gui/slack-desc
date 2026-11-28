@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+           |-----handy-ruler------------------------------------------------------|
+slacker-gui: slacker-gui (GTK4 front-end for the slacker package manager)
+slacker-gui:
+slacker-gui: A GTK4/libadwaita window for slacker. It searches, installs,
+slacker-gui: upgrades and removes packages, and shows repositories, mirrors,
+slacker-gui: pins and history. It runs the slacker binary and shows what it
+slacker-gui: prints; changes to the system run as root through pkexec.
+slacker-gui:
+slacker-gui: Homepage: https://forge.slackware.nl/rizitis/slacker
+slacker-gui:
+slacker-gui:
+slacker-gui:

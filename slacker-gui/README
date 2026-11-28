@@ -1,0 +1,9 @@
+slacker-gui is a GTK4/libadwaita front-end for the slacker package
+manager. It holds no package logic of its own: it runs the slacker
+binary and lays out what slacker prints.
+
+Read-only views run slacker as the desktop user. Actions that change
+the system (install, upgrade, remove, pins, frozen rules) run
+"pkexec slacker ...", a polkit policy for that is installed.
+
+Rust sources are built offline from upstream's vendored crates.
