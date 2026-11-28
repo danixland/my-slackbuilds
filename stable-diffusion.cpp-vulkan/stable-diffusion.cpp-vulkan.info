@@ -1,16 +1,25 @@
 PRGNAM="stable-diffusion.cpp-vulkan"
-VERSION="1086"
+VERSION="1151"
 HOMEPAGE="https://github.com/leejet/stable-diffusion.cpp"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/leejet/stable-diffusion.cpp/archive/master-1086-465adf3/stable-diffusion.cpp-master-1086-465adf3.tar.gz \
-                 https://github.com/leejet/ggml/archive/d803c238f67915fb825a9aa4df27b99356d51597/ggml-d803c238f67915fb825a9aa4df27b99356d51597.tar.gz \
-                 https://github.com/leejet/sdcpp-webui/archive/b07665f893047e7b633bbdb69d97c3a9c594076e/sdcpp-webui-b07665f893047e7b633bbdb69d97c3a9c594076e.tar.gz \
+DOWNLOAD_x86_64="https://github.com/leejet/stable-diffusion.cpp/archive/master-1151-d68f288/stable-diffusion.cpp-master-1151-d68f288.tar.gz \
+                 https://github.com/leejet/ggml/archive/e9e6fe2c4c460eb7e6293c512acd6df777b4a7ac/ggml-e9e6fe2c4c460eb7e6293c512acd6df777b4a7ac.tar.gz \
+                 https://github.com/leejet/sdcpp-webui/archive/37c158f2517c1657a20af6d8fb96e2a681b8c2fc/sdcpp-webui-37c158f2517c1657a20af6d8fb96e2a681b8c2fc.tar.gz \
                  https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.27.1.tgz \
                  https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz \
                  https://registry.npmjs.org/@babel/parser/-/parser-7.29.2.tgz \
                  https://registry.npmjs.org/@babel/types/-/types-7.29.0.tgz \
+                 https://registry.npmjs.org/@codemirror/commands/-/commands-6.11.1.tgz \
+                 https://registry.npmjs.org/@codemirror/language/-/language-6.13.1.tgz \
+                 https://registry.npmjs.org/@codemirror/state/-/state-6.7.6.tgz \
+                 https://registry.npmjs.org/@codemirror/streamparser/-/streamparser-6.0.0.tgz \
+                 https://registry.npmjs.org/@codemirror/view/-/view-6.43.15.tgz \
                  https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.5.tgz \
+                 https://registry.npmjs.org/@lezer/common/-/common-1.5.6.tgz \
+                 https://registry.npmjs.org/@lezer/highlight/-/highlight-1.2.5.tgz \
+                 https://registry.npmjs.org/@lezer/lr/-/lr-1.4.12.tgz \
+                 https://registry.npmjs.org/@marijn/find-cluster-break/-/find-cluster-break-1.0.4.tgz \
                  https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-3.2.0.tgz \
                  https://registry.npmjs.org/@vue/compiler-core/-/compiler-core-3.5.32.tgz \
                  https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.32.tgz \
@@ -22,10 +31,11 @@ DOWNLOAD_x86_64="https://github.com/leejet/stable-diffusion.cpp/archive/master-1
                  https://registry.npmjs.org/@vue/server-renderer/-/server-renderer-3.5.32.tgz \
                  https://registry.npmjs.org/@vue/shared/-/shared-3.5.32.tgz \
                  https://registry.npmjs.org/braces/-/braces-3.0.3.tgz \
+                 https://registry.npmjs.org/crelt/-/crelt-1.0.7.tgz \
                  https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz \
                  https://registry.npmjs.org/entities/-/entities-7.0.1.tgz \
-                 https://registry.npmjs.org/esbuild-linux-64/-/esbuild-linux-64-0.15.18.tgz \
                  https://registry.npmjs.org/esbuild/-/esbuild-0.15.18.tgz \
+                 https://registry.npmjs.org/esbuild-linux-64/-/esbuild-linux-64-0.15.18.tgz \
                  https://registry.npmjs.org/estree-walker/-/estree-walker-2.0.2.tgz \
                  https://registry.npmjs.org/fill-range/-/fill-range-7.1.1.tgz \
                  https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz \
@@ -42,55 +52,69 @@ DOWNLOAD_x86_64="https://github.com/leejet/stable-diffusion.cpp/archive/master-1
                  https://registry.npmjs.org/resolve/-/resolve-1.22.11.tgz \
                  https://registry.npmjs.org/rollup/-/rollup-2.80.0.tgz \
                  https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz \
+                 https://registry.npmjs.org/style-mod/-/style-mod-4.1.5.tgz \
                  https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz \
                  https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz \
-                 https://registry.npmjs.org/vite-plugin-singlefile/-/vite-plugin-singlefile-1.0.0.tgz \
                  https://registry.npmjs.org/vite/-/vite-3.2.11.tgz \
-                 https://registry.npmjs.org/vue/-/vue-3.5.32.tgz"
-MD5SUM_x86_64="24ebfd349057c170076578410273f0d4 \
-                b35e931424b139ee8d0a0d3c3fe4a9a2 \
-                b499597ac574426ee01d7eba3aa45634 \
-                4d4a1fff618c8d6cc5aefb31f090d151 \
-                d36689646694f29ef27792eb42b1f583 \
-                6ad8a1e754e846b63de33440f5ad69fd \
-                d37732e99006d1d24b012bd8d1b7eea6 \
-                0e46547217a6807cc971532d09606c28 \
-                c9d39223251774a3556f2e7bb41f5bfe \
-                242db9c01c99843204cfee695c7c979d \
-                028f9fefef9632c3326c698b7548d7b5 \
-                b1df30ff84c17f058759e8d896a13145 \
-                b32f5a41bcdab16e7e0a4791857c03af \
-                2b8ed2bce23eca18edfe701518745671 \
-                dfbf6cc0e5c93f135e0cdeb9e40ff5da \
-                208c46bd6308f82a15aa301ff720fdf5 \
-                888cffc841b2a1d5f5521e7bea7c0b16 \
-                4d5d7f28aac126d1f26a7f43a3af7496 \
-                c7fea9f379e44493acba77efbb5970d1 \
-                219b0dee6abf5371b92d0da636cb1b40 \
-                2018cc16cef953975122254efd536843 \
-                42f1f975f58428d48c2f6fa4856a576a \
-                062d5fb976c4f96ffee14de68f64ecbc \
-                a4c67d1faaa51dae15afc83b35a58dde \
-                be9d65a11c59c7e03a8ea4d6e1da1a13 \
-                71457923fbca6a1141f3dd325cdb7d21 \
-                1795dc53760264efe2c2bec1ae704cb8 \
-                d1052fc21993eb9efa6073cd0058a756 \
-                6c6e00114e00c2815fc0aeae3da1af23 \
-                ef852ba8ac71afc46c1b8144bcc51b9e \
-                b6c17c9018638e132921ab316c8510f5 \
-                86d68eca1df8f58a16831e05e968eecc \
-                0eb085db2ac7a62ab20dca9405fef1b0 \
-                b79eaf982d121edc4d16e7f48e2ab920 \
-                53e3353722fc7057af3d31fe0c122e51 \
-                2324e4817c01a1842bd8d78bfea75741 \
-                3813e1d738392156dad04f06d546c0f3 \
-                80b299632b8eddeb88212edcf2d22d3d \
-                d6563249cc67440c65aafc997c015ef0 \
-                2ecf7c03c814ab155c5278d61f65583f \
-                5ef0a1bd28f353c14bf940103a879257 \
-                50f1e684ac0195a0af4060e3831837ba \
-                bf5116434adcbaf3c32f7ecfc5bd5f82 \
-                0d83cf9441e62718ab9e4e9a584f9ae5"
+                 https://registry.npmjs.org/vite-plugin-singlefile/-/vite-plugin-singlefile-1.0.0.tgz \
+                 https://registry.npmjs.org/vue/-/vue-3.5.32.tgz \
+                 https://registry.npmjs.org/w3c-keyname/-/w3c-keyname-2.2.8.tgz"
+MD5SUM_x86_64="3162001bf041c1ef42528983a09639f6 \
+               68432cb1db4ef7329d2f2a670685870e \
+               6b251ef34b824880785e401e50262380 \
+               4d4a1fff618c8d6cc5aefb31f090d151 \
+               d36689646694f29ef27792eb42b1f583 \
+               6ad8a1e754e846b63de33440f5ad69fd \
+               d37732e99006d1d24b012bd8d1b7eea6 \
+               69aa7ec6435b461a6849ccde1f9b7265 \
+               18f186fb5731c20721e534afca3ec5e9 \
+               91c3da85dae9bf3c9c3499a5c21a26e5 \
+               b3f3583b968b44144eae74126c2bd539 \
+               619cd60f615a0fab1dbe7dd316d6ca13 \
+               0e46547217a6807cc971532d09606c28 \
+               a7e2d8894fcdf49ce5d546bae38699a0 \
+               a84cdfbb95a96c255866a368417c5a24 \
+               4c222cae3ecf708e31d8620e7cfde172 \
+               60231b78d7a533670aa892604c0c4bd7 \
+               c9d39223251774a3556f2e7bb41f5bfe \
+               242db9c01c99843204cfee695c7c979d \
+               028f9fefef9632c3326c698b7548d7b5 \
+               b1df30ff84c17f058759e8d896a13145 \
+               b32f5a41bcdab16e7e0a4791857c03af \
+               2b8ed2bce23eca18edfe701518745671 \
+               dfbf6cc0e5c93f135e0cdeb9e40ff5da \
+               208c46bd6308f82a15aa301ff720fdf5 \
+               888cffc841b2a1d5f5521e7bea7c0b16 \
+               4d5d7f28aac126d1f26a7f43a3af7496 \
+               c7fea9f379e44493acba77efbb5970d1 \
+               2e255178c913b301603b073196f1e33c \
+               219b0dee6abf5371b92d0da636cb1b40 \
+               2018cc16cef953975122254efd536843 \
+               062d5fb976c4f96ffee14de68f64ecbc \
+               42f1f975f58428d48c2f6fa4856a576a \
+               a4c67d1faaa51dae15afc83b35a58dde \
+               be9d65a11c59c7e03a8ea4d6e1da1a13 \
+               71457923fbca6a1141f3dd325cdb7d21 \
+               1795dc53760264efe2c2bec1ae704cb8 \
+               d1052fc21993eb9efa6073cd0058a756 \
+               6c6e00114e00c2815fc0aeae3da1af23 \
+               ef852ba8ac71afc46c1b8144bcc51b9e \
+               b6c17c9018638e132921ab316c8510f5 \
+               86d68eca1df8f58a16831e05e968eecc \
+               0eb085db2ac7a62ab20dca9405fef1b0 \
+               b79eaf982d121edc4d16e7f48e2ab920 \
+               53e3353722fc7057af3d31fe0c122e51 \
+               2324e4817c01a1842bd8d78bfea75741 \
+               3813e1d738392156dad04f06d546c0f3 \
+               80b299632b8eddeb88212edcf2d22d3d \
+               d6563249cc67440c65aafc997c015ef0 \
+               201ca510d21727a5bfe830c8505cb4b7 \
+               2ecf7c03c814ab155c5278d61f65583f \
+               5ef0a1bd28f353c14bf940103a879257 \
+               bf5116434adcbaf3c32f7ecfc5bd5f82 \
+               50f1e684ac0195a0af4060e3831837ba \
+               0d83cf9441e62718ab9e4e9a584f9ae5 \
+               fe0c853d45d69be34710738af607361a"
 REQUIRES=""
 MAINTAINER="danix"
 EMAIL="danix@danix.xyz"
