@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=python3-platformdirs
-VERSION=${VERSION:-4.14.5}
+VERSION=${VERSION:-4.14.9}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -63,6 +63,14 @@ find -L . \
   -o -perm 511 \) -exec chmod 755 {} \; -o \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
+
+# Since 4.14.9 upstream runs the python-sbom hatchling hook, which only
+# writes a CycloneDX SBOM into the wheel's .dist-info. It is not packaged and
+# nothing uses it at runtime, so drop it from the build requirements and the
+# hook table. The grep stops the build (set -e) if the hook line is gone,
+# so this strip gets revisited instead of silently doing nothing.
+grep -q '^build\.hooks\.python-sbom' pyproject.toml
+sed -i '/"python-sbom\[hatch\]/d; /^build\.hooks\.python-sbom/d' pyproject.toml
 
 # platformdirs uses hatch-vcs (setuptools-scm under the hood); provide the
 # version so it doesn't need git tags. hatch-vcs writes src/platformdirs/version.py
