@@ -3,8 +3,10 @@ VERSION="0.14.10"
 HOMEPAGE="https://github.com/AsamK/signal-cli"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/AsamK/signal-cli/releases/download/v0.14.10/signal-cli-0.14.10-Linux-native.tar.gz"
-MD5SUM_x86_64="c76cacede7edc6c6f800f81416d9579b"
+DOWNLOAD_x86_64="https://github.com/AsamK/signal-cli/releases/download/v0.14.10/signal-cli-0.14.10-Linux-native.tar.gz \
+                 https://github.com/AsamK/signal-cli/archive/v0.14.10/signal-cli-0.14.10.tar.gz"
+MD5SUM_x86_64="c76cacede7edc6c6f800f81416d9579b \
+               f40b815205925b7557316de4aed18aaf"
 REQUIRES=""
 MAINTAINER="danix"
 EMAIL="danix@danix.xyz"

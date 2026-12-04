@@ -56,6 +56,8 @@ rm -rf $PRGNAM-$VERSION
 mkdir $PRGNAM-$VERSION
 cd $PRGNAM-$VERSION
 tar xvf $CWD/$PRGNAM-$VERSION-Linux-native.tar.gz --no-same-owner
+# Source tag archive, only for the docs the native tarball lacks.
+tar xvf $CWD/$PRGNAM-$VERSION.tar.gz --no-same-owner
 
 chown -R root:root .
 find -L . \
@@ -69,6 +71,7 @@ find -L . \
 install -D -m 0755 signal-cli $PKG/usr/bin/signal-cli
 
 mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+cp -a $PRGNAM-$VERSION/{LICENSE,README.md,CHANGELOG.md} $PKG/usr/doc/$PRGNAM-$VERSION
 cat $CWD/README > $PKG/usr/doc/$PRGNAM-$VERSION/README
 cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
 
