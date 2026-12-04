@@ -290,3 +290,9 @@ source = "github"
 github = "any1/wayvnc"
 use_latest_release = true
 prefix = "v"
+
+[signal-cli]
+source = "github"
+github = "AsamK/signal-cli"
+use_latest_release = true
+prefix = "v"

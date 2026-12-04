@@ -1,0 +1,18 @@
+signal-cli is a command line interface for the Signal messenger. It can
+register a new account or link to an existing one as a secondary device,
+then send and receive messages. It also offers JSON-RPC and D-Bus
+interfaces for use as a daemon (`signal-cli jsonRpc`,
+`signal-cli daemon`).
+
+This package repacks the upstream Linux native build: a GraalVM native
+image with libsignal included, so no Java runtime is needed.
+x86_64 only.
+
+Registering or linking an account is up to the user. To link as a
+secondary device of an existing account, run
+
+  signal-cli link -n <device-name>
+
+and scan the printed sgnl:// URI as a QR code with the Signal phone app.
+
+signal-cli is licensed under the GPLv3.
