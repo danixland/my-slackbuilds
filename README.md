@@ -88,6 +88,7 @@ Each package lives in its own top-level subfolder:
 | slacker-gui | ✅ | not tested | ❌ | 0.14.3_beta.7 | 0.14.3_beta.7 |
 | slacker-flatpak | ✅ | not tested | ❌ | 0.14.3_beta.7 | 0.14.3_beta.7 |
 | slacker | ✅ | not tested | ❌ | 0.14.3_beta.7 | 0.14.3_beta.7 |
+| signal-cli | ✅ | not tested | ❌ | 0.14.10 | 0.14.10 |
 
 > **Note on `quickshell`:** Slackware 15.0 ships Qt5 only, so this package is
 > **Slackware64-current only**. It also relies on private Qt APIs and must be
