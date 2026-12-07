@@ -1,22 +1,24 @@
 PRGNAM="openvino"
-VERSION="2026.4.1"
+VERSION="2026.5.0"
 HOMEPAGE="https://github.com/openvinotoolkit/openvino/"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/openvinotoolkit/openvino/archive/2026.4.1/openvino-2026.4.1.tar.gz \
+DOWNLOAD_x86_64="https://github.com/openvinotoolkit/openvino/archive/2026.5.0/openvino-2026.5.0.tar.gz \
           https://github.com/openvinotoolkit/mlas/archive/d1bc25ec4660cddd87804fcf03b2411b5dfb2e94/mlas-d1bc25ec4660cddd87804fcf03b2411b5dfb2e94.tar.gz \
-          https://github.com/openvinotoolkit/oneDNN/archive/1289c3b65dd6a119a5ed12a816517d9c3a21d81b/oneDNN-1289c3b65dd6a119a5ed12a816517d9c3a21d81b.tar.gz \
-          https://github.com/oneapi-src/oneDNN/archive/a3d459721b72c3a9d2685b46c03dafee7af0f25c/oneDNN-a3d459721b72c3a9d2685b46c03dafee7af0f25c.tar.gz \
+          https://github.com/openvinotoolkit/oneDNN/archive/12bc410b707814ea1e9082094cb2e930c9e6c319/oneDNN-12bc410b707814ea1e9082094cb2e930c9e6c319.tar.gz \
+          https://github.com/oneapi-src/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147/oneDNN-6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz \
+          https://github.com/libxsmm/TernOCL/archive/43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6/TernOCL-43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6.tar.gz \
           https://github.com/google/flatbuffers/archive/595bf0007ab1929570c7671f091313c8fc20644e/flatbuffers-595bf0007ab1929570c7671f091313c8fc20644e.tar.gz \
           https://github.com/onnx/onnx/archive/2bb50465112feca9003e1ed654d77f01ff1415ca/onnx-2bb50465112feca9003e1ed654d77f01ff1415ca.tar.gz \
           https://github.com/intel/ittapi/archive/ca45fef1a12cef3316e6ff362a4d36571270e392/ittapi-ca45fef1a12cef3316e6ff362a4d36571270e392.tar.gz \
           https://github.com/protocolbuffers/protobuf/archive/d6511091a0cab1ad13f676a02676ad2a0e5eb9ae/protobuf-d6511091a0cab1ad13f676a02676ad2a0e5eb9ae.tar.gz \
           https://github.com/abseil/abseil-cpp/archive/4a2c63365eff8823a5221db86ef490e828306f9d/abseil-cpp-4a2c63365eff8823a5221db86ef490e828306f9d.tar.gz \
           https://github.com/herumi/xbyak/archive/431abd865e70a46d56f5aa0e1f87572decb60169/xbyak-431abd865e70a46d56f5aa0e1f87572decb60169.tar.gz"
-MD5SUM_x86_64="ee2091a98c073f30277649a27ba83a85 \
+MD5SUM_x86_64="6048f70aae3fd7c8a2a8345726eedcf5 \
         0e87473410db355fd9251a2e1337dc32 \
-        e0952ce53444fdb08d25d2e208117466 \
-        3e70bab35aac394d34431f03847578ad \
+        ac94c40e383e4b8dca682f0690db5d3a \
+        4db5151a8d2f0a0980e5ac04fcba1631 \
+        bbdce15fa489ce3552b69f14306de597 \
         16699a34eed210ecfe6c4d164926350c \
         db6e4fd04dde8fa2c24ebb1eda1a7e41 \
         66726ae396392a1fa43156a0c764ec5e \

@@ -26,12 +26,13 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=openvino
-VERSION=${VERSION:-2026.4.1}
+VERSION=${VERSION:-2026.5.0}
 # All bundled deps are pinned to the exact commit openvino references at this
 # tag (its git submodule gitlinks), downloaded as archive/<sha> tarballs.
 COMMIT_MLAS=d1bc25ec4660cddd87804fcf03b2411b5dfb2e94
-COMMIT_ONEDNN=1289c3b65dd6a119a5ed12a816517d9c3a21d81b
-COMMIT_ONEDNN_GPU=a3d459721b72c3a9d2685b46c03dafee7af0f25c
+COMMIT_ONEDNN=12bc410b707814ea1e9082094cb2e930c9e6c319
+COMMIT_ONEDNN_GPU=6038ce6eadf35b5ffe268bd7017de4b149625147
+COMMIT_TERNOCL=43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6
 COMMIT_FLATBUFFERS=595bf0007ab1929570c7671f091313c8fc20644e
 COMMIT_ONNX=2bb50465112feca9003e1ed654d77f01ff1415ca
 COMMIT_ITTAPI=ca45fef1a12cef3316e6ff362a4d36571270e392
@@ -129,6 +130,7 @@ bundle_dep thirdparty xbyak "xbyak-$COMMIT_XBYAK.tar.gz"
 bundle_dep src/plugins/intel_cpu/thirdparty mlas "mlas-$COMMIT_MLAS.tar.gz"
 bundle_dep src/plugins/intel_cpu/thirdparty onednn "oneDNN-$COMMIT_ONEDNN.tar.gz"
 bundle_dep src/plugins/intel_gpu/thirdparty onednn_gpu "oneDNN-$COMMIT_ONEDNN_GPU.tar.gz"
+bundle_dep src/plugins/intel_gpu/thirdparty TernOCL "TernOCL-$COMMIT_TERNOCL.tar.gz"
 
 # npu plugin needs avx and does not build with the default x86_64 arch
 mkdir -p build
@@ -164,6 +166,10 @@ cd build
   "${NINJA:=ninja}"
   DESTDIR=$PKG $NINJA install/strip
 cd ..
+
+# onednn_gpu's sub-build stages its install tree under an absolute /tmp
+# path, leaking build/ dirs into DESTDIR; drop them (sbopkglint 05-basic-sanity)
+rm -rf $PKG/tmp
 
 # We don't build samples, so we remove samples stub files
 rm -rf $PKG/usr/share/openvino/samples
