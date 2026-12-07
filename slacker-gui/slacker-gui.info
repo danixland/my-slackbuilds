@@ -1,10 +1,10 @@
 PRGNAM="slacker-gui"
-VERSION="0.14.3_beta.7"
+VERSION="0.14.5_beta.7"
 HOMEPAGE="https://forge.slackware.nl/rizitis/slacker"
-DOWNLOAD="https://forge.slackware.nl/rizitis/slacker/releases/download/0.14.3_beta.7/slacker-0.14.3-source.tar.gz \
-          https://forge.slackware.nl/rizitis/slacker/releases/download/0.14.3_beta.7/vendors.tar.gz"
-MD5SUM="508a6da408c5cb4c1d43fee5d6ecb330 \
-        bb88386ac64264cc653beb1abef367e2"
+DOWNLOAD="https://forge.slackware.nl/rizitis/slacker/releases/download/0.14.5_beta.7/slacker-0.14.5-source.tar.gz \
+          https://forge.slackware.nl/rizitis/slacker/releases/download/0.14.5_beta.7/vendors.tar.gz"
+MD5SUM="35bcc4a1fd96a922befd660841ab6817 \
+        1e38183f23d857e25a896eaab5981c24"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""
 REQUIRES="slacker"
