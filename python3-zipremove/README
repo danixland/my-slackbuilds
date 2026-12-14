@@ -1,0 +1,9 @@
+zipremove extends Python's zipfile module with remove-related
+capabilities, such as deleting members from an existing archive. The
+same code is being merged into the CPython standard library for
+Python 3.16; this package is a backport.
+
+It is a build dependency of python3-python-sbom.
+
+This package builds from the PyPI source distribution. It has no
+external dependencies.

@@ -296,3 +296,7 @@ source = "github"
 github = "AsamK/signal-cli"
 use_latest_release = true
 prefix = "v"
+
+[python3-zipremove]
+source = "pypi"
+pypi = "zipremove"
