@@ -1,0 +1,9 @@
+"paramiko" is a combination of the esperanto words for "paranoid"
+and "friend". it's a module for python 2.2+ that implements the
+SSH2 protocol for secure (encrypted and authenticated) connections
+to remote machines. Unlike SSL (aka TLS), SSH2 protocol does not
+require heirarchical certificates signed by a powerful central
+authority.
+
+This copy shadows the SBo python3-paramiko (3.2.0) to ship 4.0.0,
+which builds from pyproject.toml and also requires python3-invoke.

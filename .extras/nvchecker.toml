@@ -313,3 +313,7 @@ pypi = "python-sbom"
 source = "github"
 github = "eylles/pywal16"
 use_latest_release = true
+
+[python3-paramiko]
+source = "pypi"
+pypi = "paramiko"
