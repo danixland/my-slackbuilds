@@ -34,10 +34,10 @@ Each package lives in its own top-level subfolder:
 | Package | -current | 15.0 | SBo | Version | Latest |
 |---------|----------|------|-----|---------|--------|
 | hstr | ✅ | not tested | ✅ [hstr](https://slackbuilds.org/repository/15.0/system/hstr/) | 3.3 | 3.3 |
-| discord | ✅ | not tested | ✅ [discord](https://slackbuilds.org/repository/15.0/network/discord/) | 1.0.172 | 1.0.172 |
+| discord | ✅ | not tested | ✅ [discord](https://slackbuilds.org/repository/15.0/network/discord/) | 1.0.174 | 1.0.174 |
 | llama.cpp-vulkan | ✅ | not tested | ❌ | 1.1.1 | 1.1.1 |
 | qarma | ✅ | not tested | ❌ | 1.1.1 | 1.1.1 |
-| opencode2-bin | ✅ | not tested | ❌ | 2.4.5 | 2.4.5 |
+| opencode2-bin | ✅ | not tested | ❌ | 2.5.1 | 2.5.1 |
 | kvantum-qt6 | ✅ | not tested | ❌ | 1.1.9 | 1.1.9 |
 | kvantum-qt5 | ✅ | not tested | ✅ [kvantum-qt5](https://slackbuilds.org/repository/15.0/system/kvantum-qt5/) | 1.1.8 | 1.1.8 |
 | gitleaks | ✅ | not tested | ❌ | 8.30.1 | 8.30.1 |
@@ -46,17 +46,17 @@ Each package lives in its own top-level subfolder:
 | gamescope | ✅ | not tested | ✅ [gamescope](https://slackbuilds.org/repository/15.0/system/gamescope/) | 3.17.1 | 3.17.1 |
 | nvchecker | ✅ | not tested | ❌ | 2.22 | 2.22 |
 | python3-structlog | ✅ | not tested | ❌ | 26.1.0 | 26.1.0 |
-| python3-platformdirs | ✅ | not tested | ✅ [python3-platformdirs](https://slackbuilds.org/repository/15.0/python/python3-platformdirs/) | 4.14.9 | 4.14.9 |
+| python3-platformdirs | ✅ | not tested | ✅ [python3-platformdirs](https://slackbuilds.org/repository/15.0/python/python3-platformdirs/) | 4.15.0 | 4.15.0 |
 | python3-awesomeversion | ✅ | not tested | ❌ | 25.8.0 | 25.8.0 |
 | python3-fsspec | ✅ | not tested | ❌ | 2026.9.0 | 2026.9.0 |
 | python3-packaging | ✅ | not tested | ❌ | 26.4 | 26.4 |
-| python3-huggingface_hub | ✅ | not tested | ❌ | 2.6.0 | 2.6.0 |
+| python3-huggingface_hub | ✅ | not tested | ❌ | 2.7.0 | 2.7.0 |
 | click | ✅ | not tested | ✅ [click](https://slackbuilds.org/repository/15.0/python/click/) | 8.5.1 | 8.5.1 |
-| playwright-cli | ✅ | not tested | ❌ | 0.1.25 | 0.1.25 |
+| playwright-cli | ✅ | not tested | ❌ | 0.1.26 | 0.1.26 |
 | firefly-cli | ✅ | not tested | ❌ | 0.6.0 | 0.6.0 |
 | gitea-cli | ✅ | ✅ | ❌ | 0.16.0 | 0.16.0 |
-| megasync-bin | ✅ | ✅ | ❌ | 6.7.1.0 | 6.7.1.0 |
-| claude-desktop-bin | ✅ | ✅ | ❌ | 18.35363.2 | 18.35363.2 |
+| megasync-bin | ✅ | ✅ | ❌ | 7.0.0.3 | 7.0.0.3 |
+| claude-desktop-bin | ✅ | ✅ | ❌ | 19.9903.1 | 19.9903.1 |
 | hyprsunset-qt | ✅ | not tested | ❌ | 0.1.1 | 0.1.1 |
 | python3-onnxruntime | ✅ | not tested | ❌ | 1.32.0 | 1.32.0 |
 | python3-dlinfo | ✅ | not tested | ❌ | 2.0.0 | 2.0.0 |
@@ -64,7 +64,7 @@ Each package lives in its own top-level subfolder:
 | python3-packageurl-python | ✅ | not tested | ❌ | 0.17.6 | 0.17.6 |
 | python3-python-sbom | ✅ | not tested | ❌ | 0.5.0 | 0.5.0 |
 | pywal | ✅ | not tested | ❌ | 3.8.15 | 3.8.15 |
-| python3-paramiko | ✅ | not tested | ❌ | 4.0.0 | 4.0.0 |
+| python3-paramiko | ✅ | not tested | ❌ | 5.1.0 | 5.1.0 |
 | python3-jq | ✅ | not tested | ❌ | 1.13.0 | 1.13.0 |
 | level-zero | ✅ | not tested | ❌ | 1.36.0 | 1.36.0 |
 | intel-graphics-compiler | ✅ | not tested | ❌ | 2.43.9 | 2.43.9 |
@@ -77,27 +77,27 @@ Each package lives in its own top-level subfolder:
 | quickshell | ✅ | ❌ | ❌ | 0.3.2 | 0.3.2 |
 | pcsx2 | ✅ | not tested | ❌ | 2.8.2 | 2.8.2 |
 | kitty | ✅ | not tested | ✅ [kitty](https://slackbuilds.org/repository/15.0/system/kitty/) | 0.51.1 | 0.51.1 |
-| openvino | ✅ | not tested | ✅ [openvino](https://slackbuilds.org/repository/15.0/libraries/openvino/) | 2026.5.0 | 2026.5.0 |
-| python3-httpcore2 | ✅ | ❌ | ❌ | 2.18.0 | 2.18.0 |
-| python3-httpx2 | ✅ | ❌ | ❌ | 2.18.0 | 2.18.0 |
+| openvino | ✅ | not tested | ✅ [openvino](https://slackbuilds.org/repository/15.0/libraries/openvino/) | 2026.5.1 | 2026.5.1 |
+| python3-httpcore2 | ✅ | ❌ | ❌ | 2.18.1 | 2.18.1 |
+| python3-httpx2 | ✅ | ❌ | ❌ | 2.18.1 | 2.18.1 |
 | python3-truststore | ✅ | ❌ | ❌ | 0.10.5 | 0.10.5 |
-| slang-bin | ✅ | not tested | ❌ | 2026.23.1 | 2026.23.1 |
-| stable-diffusion.cpp-vulkan | ✅ | not tested | ❌ | 1203 | 1203 |
+| slang-bin | ✅ | not tested | ❌ | 2026.24 | 2026.24 |
+| stable-diffusion.cpp-vulkan | ✅ | not tested | ❌ | 1245 | 1245 |
 | whisper.cpp | ✅ | ❌ | ✅ [whisper.cpp](https://slackbuilds.org/repository/15.0/development/whisper.cpp/) | 1.9.6 | 1.9.6 |
 | ttf-nerd-fonts | ✅ | ✅ | ❌ | 3.5.1 | 3.5.1 |
 | ch57x-keyboard-tool | ✅ | ✅ | ❌ | 1.7.0 | 1.7.0 |
 | ak820-ctl | ✅ | not tested | ❌ | 0.1.0+git20260414 | 0.1.0+git20260414 |
-| photocraft-bin | ✅ | ❌ | ❌ | 0.24.2 | 0.24.2 |
-| lightcraft-bin | ✅ | ❌ | ❌ | 0.22.0 | 0.22.0 |
+| photocraft-bin | ✅ | ❌ | ❌ | 0.24.6 | 0.24.6 |
+| lightcraft-bin | ✅ | ❌ | ❌ | 0.23.0 | 0.23.0 |
 | android-tools | ✅ | ❌ | ✅ [android-tools](https://slackbuilds.org/repository/15.0/development/android-tools/) | 37.0.1 | 37.0.1 |
 | wscreensavers | ✅ | ❌ | ❌ | 1.0.25 | 1.2.0 |
 | aml | ✅ | ❌ | ✅ [aml](https://slackbuilds.org/repository/15.0/libraries/aml/) | 1.0.0 | 1.0.0 |
 | neatvnc | ✅ | ❌ | ❌ | 1.0.4 | 1.0.4 |
 | wayvnc | ✅ | ❌ | ❌ | 0.10.2 | 0.10.2 |
-| slacker-gui | ✅ | not tested | ❌ | 0.14.5_beta.7 | 0.14.5_beta.7 |
-| slacker-flatpak | ✅ | not tested | ❌ | 0.14.5_beta.7 | 0.14.5_beta.7 |
-| slacker | ✅ | not tested | ❌ | 0.14.5_beta.7 | 0.14.5_beta.7 |
-| signal-cli | ✅ | not tested | ❌ | 0.14.10 | 0.14.10 |
+| slacker-gui | ✅ | not tested | ❌ | 0.14.6_beta.7 | 0.14.6_beta.7 |
+| slacker-flatpak | ✅ | not tested | ❌ | 0.14.6_beta.7 | 0.14.6_beta.7 |
+| slacker | ✅ | not tested | ❌ | 0.14.6_beta.7 | 0.14.6_beta.7 |
+| signal-cli | ✅ | not tested | ❌ | 0.14.11 | 0.14.11 |
 
 > **Note on `quickshell`:** Slackware 15.0 ships Qt5 only, so this package is
 > **Slackware64-current only**. It also relies on private Qt APIs and must be
