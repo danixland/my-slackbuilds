@@ -386,3 +386,13 @@ trusting them, since upstream tooling fixes can retire a false positive.
   as `vendors.md5` next to the tarball). The same md5 goes in all three
   `.info` files. VERSION follows the release tag (`0.14.3_beta.7`); the
   SlackBuilds derive the tarball version with `SRCVER=${VERSION%%_*}`.
+- Since 0.14.6_beta.7 (2026-12-14) upstream versions the components
+  separately inside one release: cli 0.14.6, gui 7.0.0, flatpak 2.0.0.
+  Each source tarball unpacks to `<name>-<ver>-source/` (cli became
+  `slacker-cli-0.14.6-source/`). slacker-flatpak therefore pins its own
+  `FLATVER` in the SlackBuild and in the `.info` DOWNLOAD; bump it from
+  the release's asset list (`tea api repos/rizitis/slacker/releases/tags/<tag>`).
+  slacker-gui still builds from the combined `slacker-<ver>-source.tar.gz`,
+  whose `slacker-gui/` matched the separate gui-7.0.0 tarball file for
+  file; if they ever diverge, switch it to the gui tarball with its own
+  version variable. Check each `<asset>.md5` against the downloads.
