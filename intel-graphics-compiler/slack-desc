@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                       |-----handy-ruler------------------------------------------------------|
+intel-graphics-compiler: intel-graphics-compiler (Intel GPU shader compiler)
+intel-graphics-compiler:
+intel-graphics-compiler: IGC, the LLVM-based compiler that turns OpenCL C, SPIR-V and SYCL
+intel-graphics-compiler: kernels into code for Intel GPUs (Gen9 to Xe2, including Arc).
+intel-graphics-compiler: intel-compute-runtime loads it to compile compute kernels.
+intel-graphics-compiler: Ships its own bundled LLVM/clang, so it does not use the system one.
+intel-graphics-compiler:
+intel-graphics-compiler: Repackaged from upstream's Ubuntu binaries.
+intel-graphics-compiler:
+intel-graphics-compiler:
+intel-graphics-compiler: Homepage: https://github.com/intel/intel-graphics-compiler

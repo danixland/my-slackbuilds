@@ -327,3 +327,9 @@ source = "github"
 github = "oneapi-src/level-zero"
 use_latest_release = true
 prefix = "v"
+
+[intel-graphics-compiler]
+source = "github"
+github = "intel/intel-graphics-compiler"
+use_latest_release = true
+prefix = "v"

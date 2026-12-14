@@ -1,0 +1,11 @@
+intel-graphics-compiler (Intel GPU shader compiler)
+
+IGC compiles OpenCL C, SPIR-V and SYCL kernels for Intel GPUs. It is
+loaded at runtime by intel-compute-runtime, which is the package you
+actually want for OpenCL or Level Zero on Intel Arc and Xe GPUs.
+
+It carries its own LLVM/clang (libigc-clang, libopencl-clang2) and does
+not touch the system llvm package.
+
+This is a repack of upstream's .deb files, x86_64 only. Upstream
+installs to /usr/local; the package moves everything under /usr.

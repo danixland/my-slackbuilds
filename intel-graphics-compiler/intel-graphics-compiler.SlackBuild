@@ -1,0 +1,111 @@
+#!/bin/bash
+
+# Slackware build script for intel-graphics-compiler
+
+# Copyright 2026 Danilo M. <danix@danix.xyz>
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cd $(dirname $0) ; CWD=$(pwd)
+
+PRGNAM=intel-graphics-compiler
+VERSION=${VERSION:-2.43.9}
+IGCBUILD=${IGCBUILD:-23453}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+if [ -z "$ARCH" ]; then
+  case "$( uname -m )" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+       *) ARCH=$( uname -m ) ;;
+  esac
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+if [ "$ARCH" != "x86_64" ]; then
+  echo "$ARCH is not supported: upstream ships amd64 binaries only."
+  exit 1
+fi
+
+set -e
+
+# Repack of upstream's .deb files. IGC builds against its own pinned LLVM,
+# not -current's, so a source build means building a second LLVM.
+# ponytail: switch to a source build if the debs stop running on -current's
+# glibc.
+DEBS="
+  intel-igc-core-2_${VERSION}+${IGCBUILD}_amd64.deb
+  intel-igc-core-devel_${VERSION}+${IGCBUILD}_amd64.deb
+  intel-igc-opencl-2_${VERSION}+${IGCBUILD}_amd64.deb
+  intel-igc-opencl-devel_${VERSION}+${IGCBUILD}_amd64.deb
+"
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $TMP
+rm -rf $PRGNAM-$VERSION
+mkdir $PRGNAM-$VERSION
+cd $PRGNAM-$VERSION
+for deb in $DEBS; do
+  ar x $CWD/$deb $(ar t $CWD/$deb | grep '^data\.tar')
+  tar xf data.tar.* -C $PKG --no-same-owner
+  rm -f data.tar.*
+done
+
+# Upstream installs to /usr/local.
+cd $PKG
+mv usr/local/bin usr/local/include usr/
+mkdir -p usr/doc/$PRGNAM-$VERSION
+mv usr/local/lib/igc2/NOTICES.txt usr/doc/$PRGNAM-$VERSION/
+rmdir usr/local/lib/igc2
+mv usr/local/lib usr/lib64
+rmdir usr/local
+sed -i \
+  -e 's|^prefix=.*|prefix=/usr|' \
+  -e 's|^libdir=.*|libdir=${exec_prefix}/lib64|' \
+  usr/lib64/pkgconfig/igc-opencl.pc
+
+chown -R root:root .
+find . ! -type l -a \( \
+  \(   -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \( ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+# Debian ships shared libraries 0644; Slackware wants them executable.
+find usr/lib64 -type f -name '*.so*' -exec chmod 755 {} +
+
+find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
+
+mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE
