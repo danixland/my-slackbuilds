@@ -1,12 +1,12 @@
 PRGNAM="signal-cli"
-VERSION="0.14.10"
+VERSION="0.14.11"
 HOMEPAGE="https://github.com/AsamK/signal-cli"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/AsamK/signal-cli/releases/download/v0.14.10/signal-cli-0.14.10-Linux-native.tar.gz \
-                 https://github.com/AsamK/signal-cli/archive/v0.14.10/signal-cli-0.14.10.tar.gz"
-MD5SUM_x86_64="c76cacede7edc6c6f800f81416d9579b \
-               f40b815205925b7557316de4aed18aaf"
+DOWNLOAD_x86_64="https://github.com/AsamK/signal-cli/releases/download/v0.14.11/signal-cli-0.14.11-Linux-native.tar.gz \
+                 https://github.com/AsamK/signal-cli/archive/v0.14.11/signal-cli-0.14.11.tar.gz"
+MD5SUM_x86_64="044562e62d8b3fdb4701f78c3c500827 \
+               934350be94a9ece186a652bb203bf7c6"
 REQUIRES=""
 MAINTAINER="danix"
 EMAIL="danix@danix.xyz"
