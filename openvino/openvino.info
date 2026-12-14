@@ -1,12 +1,12 @@
 PRGNAM="openvino"
-VERSION="2026.5.0"
+VERSION="2026.5.1"
 HOMEPAGE="https://github.com/openvinotoolkit/openvino/"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/openvinotoolkit/openvino/archive/2026.5.0/openvino-2026.5.0.tar.gz \
+DOWNLOAD_x86_64="https://github.com/openvinotoolkit/openvino/archive/2026.5.1/openvino-2026.5.1.tar.gz \
           https://github.com/openvinotoolkit/mlas/archive/d1bc25ec4660cddd87804fcf03b2411b5dfb2e94/mlas-d1bc25ec4660cddd87804fcf03b2411b5dfb2e94.tar.gz \
           https://github.com/openvinotoolkit/oneDNN/archive/12bc410b707814ea1e9082094cb2e930c9e6c319/oneDNN-12bc410b707814ea1e9082094cb2e930c9e6c319.tar.gz \
-          https://github.com/oneapi-src/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147/oneDNN-6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz \
+          https://github.com/oneapi-src/oneDNN/archive/ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067/oneDNN-ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067.tar.gz \
           https://github.com/libxsmm/TernOCL/archive/43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6/TernOCL-43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6.tar.gz \
           https://github.com/google/flatbuffers/archive/595bf0007ab1929570c7671f091313c8fc20644e/flatbuffers-595bf0007ab1929570c7671f091313c8fc20644e.tar.gz \
           https://github.com/onnx/onnx/archive/2bb50465112feca9003e1ed654d77f01ff1415ca/onnx-2bb50465112feca9003e1ed654d77f01ff1415ca.tar.gz \
@@ -14,10 +14,10 @@ DOWNLOAD_x86_64="https://github.com/openvinotoolkit/openvino/archive/2026.5.0/op
           https://github.com/protocolbuffers/protobuf/archive/d6511091a0cab1ad13f676a02676ad2a0e5eb9ae/protobuf-d6511091a0cab1ad13f676a02676ad2a0e5eb9ae.tar.gz \
           https://github.com/abseil/abseil-cpp/archive/4a2c63365eff8823a5221db86ef490e828306f9d/abseil-cpp-4a2c63365eff8823a5221db86ef490e828306f9d.tar.gz \
           https://github.com/herumi/xbyak/archive/431abd865e70a46d56f5aa0e1f87572decb60169/xbyak-431abd865e70a46d56f5aa0e1f87572decb60169.tar.gz"
-MD5SUM_x86_64="6048f70aae3fd7c8a2a8345726eedcf5 \
+MD5SUM_x86_64="61208838cd6059da50adaba294a963ca \
         0e87473410db355fd9251a2e1337dc32 \
         ac94c40e383e4b8dca682f0690db5d3a \
-        4db5151a8d2f0a0980e5ac04fcba1631 \
+        28e4873bc7ee0ed92d7b096d219e3e63 \
         bbdce15fa489ce3552b69f14306de597 \
         16699a34eed210ecfe6c4d164926350c \
         db6e4fd04dde8fa2c24ebb1eda1a7e41 \

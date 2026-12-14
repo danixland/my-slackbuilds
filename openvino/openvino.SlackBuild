@@ -26,12 +26,12 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=openvino
-VERSION=${VERSION:-2026.5.0}
+VERSION=${VERSION:-2026.5.1}
 # All bundled deps are pinned to the exact commit openvino references at this
 # tag (its git submodule gitlinks), downloaded as archive/<sha> tarballs.
 COMMIT_MLAS=d1bc25ec4660cddd87804fcf03b2411b5dfb2e94
 COMMIT_ONEDNN=12bc410b707814ea1e9082094cb2e930c9e6c319
-COMMIT_ONEDNN_GPU=6038ce6eadf35b5ffe268bd7017de4b149625147
+COMMIT_ONEDNN_GPU=ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067
 COMMIT_TERNOCL=43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6
 COMMIT_FLATBUFFERS=595bf0007ab1929570c7671f091313c8fc20644e
 COMMIT_ONNX=2bb50465112feca9003e1ed654d77f01ff1415ca
