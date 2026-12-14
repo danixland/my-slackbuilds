@@ -344,17 +344,20 @@ trusting them, since upstream tooling fixes can retire a false positive.
 - Cause: tox-dev projects started listing `python-sbom[hatch]` in
   `[build-system] requires` and enabling its hatchling hook
   (`build.hooks.python-sbom = {}`). The hook only writes a CycloneDX SBOM
-  into the wheel's `.dist-info`; nothing uses it at runtime. python-sbom is
-  not packaged. `--skip-dependency-check` should not help either, since
-  hatchling would still fail to load the missing hook plugin (reasoned,
-  not tested).
-- Action: strip it in the SlackBuild before building, guarded so the build
-  stops if upstream moves the lines (see python3-platformdirs):
-  `grep -q '^build\.hooks\.python-sbom' pyproject.toml` then
-  `sed -i '/"python-sbom\[hatch\]/d; /^build\.hooks\.python-sbom/d' pyproject.toml`.
-  The leftover `[tool.python-sbom]` table is inert. Expect the same in other
-  tox-dev packages (filelock, virtualenv, tox) as they adopt it; do NOT
-  package python-sbom just for this.
+  into the wheel's `.dist-info`; nothing uses it at runtime.
+  `--skip-dependency-check` should not help, since hatchling would still
+  fail to load the missing hook plugin (reasoned, not tested).
+- Action, for packages in this repo: strip it in the SlackBuild before
+  building, guarded so the build stops if upstream moves the lines (see
+  python3-platformdirs): `grep -q '^build\.hooks\.python-sbom' pyproject.toml`
+  then `sed -i '/"python-sbom\[hatch\]/d; /^build\.hooks\.python-sbom/d' pyproject.toml`.
+  The leftover `[tool.python-sbom]` table is inert.
+- Action, for packages taken from the SBo tree through a slackrepo hint
+  (e.g. python3-filelock 4.5.3, 2026-12-14): there is no SlackBuild of ours
+  to patch, so python-sbom is packaged here as python3-python-sbom (with
+  python3-packageurl-python and python3-zipremove); the hint adds
+  `ADDREQUIRES="python3-python-sbom"`. Its `hatch` extra needs only
+  hatchling, which -current ships.
 
 ### sbopkglint 35-desktop: intent.cache in the desktop dir
 
