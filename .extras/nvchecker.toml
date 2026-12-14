@@ -317,3 +317,7 @@ use_latest_release = true
 [python3-paramiko]
 source = "pypi"
 pypi = "paramiko"
+
+[python3-jq]
+source = "pypi"
+pypi = "jq"

@@ -1,0 +1,8 @@
+jq.py provides Python bindings for jq, the lightweight and flexible
+command-line JSON processor.
+
+It is needed by nvchecker's "jq" source.
+
+This package builds the extension from the PyPI source distribution
+and links it against the libjq and oniguruma libraries shipped with
+Slackware, not the copies bundled in the sdist.
