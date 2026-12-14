@@ -308,3 +308,8 @@ pypi = "packageurl-python"
 [python3-python-sbom]
 source = "pypi"
 pypi = "python-sbom"
+
+[pywal]
+source = "github"
+github = "eylles/pywal16"
+use_latest_release = true
