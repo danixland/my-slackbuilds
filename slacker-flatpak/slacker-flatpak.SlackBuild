@@ -26,13 +26,15 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=slacker-flatpak
 SRCNAM=slacker
-VERSION=${VERSION:-0.14.5_beta.7}
+VERSION=${VERSION:-0.14.6_beta.7}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
-# Release tag is 0.14.3_beta.7, the tarballs are named 0.14.3.
-SRCVER=${VERSION%%_*}
+# VERSION follows the slacker release tag (0.14.6_beta.7). Since that
+# release upstream versions slacker-flatpak on its own: the source tarball
+# and the vendored crates in vendors.tar.gz carry FLATVER, not the tag.
+FLATVER=${FLATVER:-2.0.0}
 
 if [ -z "$ARCH" ]; then
   case "$( uname -m )" in
@@ -67,9 +69,9 @@ set -e
 rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
-rm -rf $SRCNAM-$SRCVER-source
-tar xvf $CWD/slacker-flatpak-$SRCVER-source.tar.gz
-cd $SRCNAM-$SRCVER-source
+rm -rf $SRCNAM-flatpak-$FLATVER-source
+tar xvf $CWD/slacker-flatpak-$FLATVER-source.tar.gz
+cd $SRCNAM-flatpak-$FLATVER-source
 chown -R root:root .
 find . ! -type l    -a \( \
   \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
