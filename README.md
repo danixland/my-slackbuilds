@@ -63,6 +63,7 @@ Each package lives in its own top-level subfolder:
 | python3-zipremove | ✅ | not tested | ❌ | 0.10.0 | 0.10.0 |
 | python3-packageurl-python | ✅ | not tested | ❌ | 0.17.6 | 0.17.6 |
 | python3-python-sbom | ✅ | not tested | ❌ | 0.5.0 | 0.5.0 |
+| pywal | ✅ | not tested | ❌ | 3.8.15 | 3.8.15 |
 | python3-phonemizer | ✅ | not tested | ❌ | 3.6.0 | 3.6.0 |
 | python3-kokoro-onnx | ✅ | ❌ | ❌ | 0.6.1 | 0.6.1 |
 | edge-tts | ✅ | not tested | ❌ | 7.4.2 | 7.4.2 |
