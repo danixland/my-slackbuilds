@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                   |-----handy-ruler------------------------------------------------------|
+python3-python-sbom: python3-python-sbom (SBOMs for Python distributions)
+python3-python-sbom:
+python3-python-sbom: python-sbom writes PEP 770 CycloneDX SBOMs into Python wheels. It
+python3-python-sbom: provides build-backend hooks (hatchling, setuptools, pdm) and a
+python3-python-sbom: command line tool. Some projects, such as filelock, require its
+python3-python-sbom: hatchling hook at build time.
+python3-python-sbom:
+python3-python-sbom: Homepage: https://github.com/tox-dev/python-sbom
+python3-python-sbom:
+python3-python-sbom:
+python3-python-sbom:

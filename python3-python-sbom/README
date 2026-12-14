@@ -1,0 +1,13 @@
+python-sbom writes PEP 770 CycloneDX SBOMs into Python wheels. It
+provides build-backend hooks for hatchling, setuptools and pdm, and a
+python-sbom command line tool.
+
+Recent python3-filelock releases (4.2.12 and later) list
+python-sbom[hatch] in their build requirements, so it is needed to
+build filelock from source. The hatch extra only adds hatchling, which
+Slackware -current already ships.
+
+Optional extras (pdm, setuptools, validate) are not covered by
+REQUIRES.
+
+This package builds from the PyPI source distribution.

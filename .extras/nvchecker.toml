@@ -304,3 +304,7 @@ pypi = "zipremove"
 [python3-packageurl-python]
 source = "pypi"
 pypi = "packageurl-python"
+
+[python3-python-sbom]
+source = "pypi"
+pypi = "python-sbom"
