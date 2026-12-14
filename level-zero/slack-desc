@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+          |-----handy-ruler------------------------------------------------------|
+level-zero: level-zero (oneAPI Level Zero loader)
+level-zero:
+level-zero: The Level Zero loader, headers and validation/tracing layers. Level
+level-zero: Zero is the low-level API oneAPI runtimes (SYCL, PyTorch XPU) use to
+level-zero: talk to GPU drivers. The loader finds installed drivers, such as
+level-zero: libze_intel_gpu from intel-compute-runtime, and dispatches to them.
+level-zero:
+level-zero: Repackaged from upstream's Ubuntu 24.04 binaries.
+level-zero:
+level-zero:
+level-zero: Homepage: https://github.com/oneapi-src/level-zero

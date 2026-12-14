@@ -321,3 +321,9 @@ pypi = "paramiko"
 [python3-jq]
 source = "pypi"
 pypi = "jq"
+
+[level-zero]
+source = "github"
+github = "oneapi-src/level-zero"
+use_latest_release = true
+prefix = "v"

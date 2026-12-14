@@ -1,0 +1,8 @@
+level-zero (oneAPI Level Zero loader)
+
+The Level Zero loader, headers and the validation and tracing layers.
+oneAPI runtimes, including PyTorch's XPU backend, load GPU drivers
+through it. It does nothing alone: install a driver too, e.g.
+intel-compute-runtime for Intel Arc and Xe GPUs.
+
+This is a repack of upstream's Ubuntu 24.04 .deb files, x86_64 only.
