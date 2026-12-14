@@ -55,7 +55,7 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 
 python3 -m installer --destdir "$PKG" \
-  "$CWD/$SRCNAM-$VERSION-cp312-cp312-manylinux_2_28_x86_64.whl"
+  "$CWD/$SRCNAM-$VERSION-cp314-cp314-manylinux_2_28_x86_64.whl"
 
 # The wheel ships the CPython extension as non-executable; sbopkglint wants
 # ELF shared objects executable.
