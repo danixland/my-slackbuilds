@@ -66,6 +66,9 @@ Each package lives in its own top-level subfolder:
 | pywal | ✅ | not tested | ❌ | 3.8.15 | 3.8.15 |
 | python3-paramiko | ✅ | not tested | ❌ | 4.0.0 | 4.0.0 |
 | python3-jq | ✅ | not tested | ❌ | 1.13.0 | 1.13.0 |
+| level-zero | ✅ | not tested | ❌ | 1.36.0 | 1.36.0 |
+| intel-graphics-compiler | ✅ | not tested | ❌ | 2.43.9 | 2.43.9 |
+| intel-compute-runtime | ✅ | not tested | ❌ | 26.44.40734.8 | 26.44.40734.8 |
 | python3-phonemizer | ✅ | not tested | ❌ | 3.6.0 | 3.6.0 |
 | python3-kokoro-onnx | ✅ | ❌ | ❌ | 0.6.1 | 0.6.1 |
 | edge-tts | ✅ | not tested | ❌ | 7.4.2 | 7.4.2 |
