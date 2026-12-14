@@ -65,6 +65,7 @@ Each package lives in its own top-level subfolder:
 | python3-python-sbom | ✅ | not tested | ❌ | 0.5.0 | 0.5.0 |
 | pywal | ✅ | not tested | ❌ | 3.8.15 | 3.8.15 |
 | python3-paramiko | ✅ | not tested | ❌ | 4.0.0 | 4.0.0 |
+| python3-jq | ✅ | not tested | ❌ | 1.13.0 | 1.13.0 |
 | python3-phonemizer | ✅ | not tested | ❌ | 3.6.0 | 3.6.0 |
 | python3-kokoro-onnx | ✅ | ❌ | ❌ | 0.6.1 | 0.6.1 |
 | edge-tts | ✅ | not tested | ❌ | 7.4.2 | 7.4.2 |
