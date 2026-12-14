@@ -333,3 +333,8 @@ source = "github"
 github = "intel/intel-graphics-compiler"
 use_latest_release = true
 prefix = "v"
+
+[intel-compute-runtime]
+source = "github"
+github = "intel/compute-runtime"
+use_latest_release = true

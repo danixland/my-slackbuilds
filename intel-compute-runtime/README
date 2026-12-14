@@ -1,0 +1,15 @@
+intel-compute-runtime (Intel GPU compute driver, NEO)
+
+The OpenCL ICD (libigdrcl) and Level Zero driver (libze_intel_gpu) for
+Intel GPUs from Gen12 up to Xe2, plus the ocloc offline compiler. It
+runs on the in-kernel i915 or xe driver.
+
+Needs intel-graphics-compiler to compile kernels and level-zero to be
+reached by Level Zero applications (PyTorch XPU, SYCL). OpenCL
+applications find it through ocl-icd, which Slackware ships, as does
+the gmmlib it links (intel-gmmlib).
+
+The user running compute jobs needs access to /dev/dri/renderD*
+(group video on a stock install).
+
+This is a repack of upstream's .deb files, x86_64 only.

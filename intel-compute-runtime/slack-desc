@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                     |-----handy-ruler------------------------------------------------------|
+intel-compute-runtime: intel-compute-runtime (Intel GPU compute driver, NEO)
+intel-compute-runtime:
+intel-compute-runtime: The OpenCL ICD and Level Zero driver for Intel GPUs from Gen12
+intel-compute-runtime: (Tiger Lake) up to Xe2 (Arc B-series, Lunar Lake). Needed by
+intel-compute-runtime: OpenCL applications and by oneAPI/SYCL runtimes such as PyTorch's
+intel-compute-runtime: XPU backend. Also ships ocloc, the offline kernel compiler.
+intel-compute-runtime:
+intel-compute-runtime: Repackaged from upstream's Ubuntu binaries.
+intel-compute-runtime:
+intel-compute-runtime: Homepage: https://github.com/intel/compute-runtime
+intel-compute-runtime:

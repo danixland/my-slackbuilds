@@ -1,0 +1,109 @@
+#!/bin/bash
+
+# Slackware build script for intel-compute-runtime
+
+# Copyright 2026 Danilo M. <danix@danix.xyz>
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cd $(dirname $0) ; CWD=$(pwd)
+
+PRGNAM=intel-compute-runtime
+VERSION=${VERSION:-26.44.40734.8}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+if [ -z "$ARCH" ]; then
+  case "$( uname -m )" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+       *) ARCH=$( uname -m ) ;;
+  esac
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+if [ "$ARCH" != "x86_64" ]; then
+  echo "$ARCH is not supported: upstream ships amd64 binaries only."
+  exit 1
+fi
+
+set -e
+
+# Repack of upstream's .deb files. libigdgmm12 from the same release is
+# left out: Slackware's stock intel-gmmlib provides libigdgmm.so.12.
+# ponytail: switch to a source build if the debs stop running on -current's
+# glibc.
+DEBS="
+  intel-opencl-icd_${VERSION}-0_amd64.deb
+  libze-intel-gpu1_${VERSION}-0_amd64.deb
+  intel-ocloc_${VERSION}-0_amd64.deb
+"
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $TMP
+rm -rf $PRGNAM-$VERSION
+mkdir $PRGNAM-$VERSION
+cd $PRGNAM-$VERSION
+for deb in $DEBS; do
+  ar x $CWD/$deb $(ar t $CWD/$deb | grep '^data\.tar')
+  tar xf data.tar.* -C $PKG --no-same-owner
+  rm -f data.tar.*
+done
+
+cd $PKG
+mv usr/lib/x86_64-linux-gnu usr/lib64
+rmdir usr/lib
+sed -i 's|/usr/lib/x86_64-linux-gnu/|/usr/lib64/|' etc/OpenCL/vendors/intel.icd
+# Debian points /usr/bin/ocloc at the versioned binary via
+# update-alternatives in postinst.
+ln -s $(basename usr/bin/ocloc-*) usr/bin/ocloc
+mkdir -p usr/doc/$PRGNAM-$VERSION
+for d in usr/share/doc/*; do
+  cat $d/copyright > usr/doc/$PRGNAM-$VERSION/copyright.$(basename $d)
+done
+rm -rf usr/share
+
+chown -R root:root .
+find . ! -type l -a \( \
+  \(   -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \( ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+# Debian ships shared libraries 0644; Slackware wants them executable.
+find usr/lib64 -type f -name '*.so*' -exec chmod 755 {} +
+
+find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
+
+mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

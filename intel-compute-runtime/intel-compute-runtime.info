@@ -1,0 +1,14 @@
+PRGNAM="intel-compute-runtime"
+VERSION="26.44.40734.8"
+HOMEPAGE="https://github.com/intel/compute-runtime"
+DOWNLOAD="UNSUPPORTED"
+MD5SUM=""
+DOWNLOAD_x86_64="https://github.com/intel/compute-runtime/releases/download/26.44.40734.8/intel-opencl-icd_26.44.40734.8-0_amd64.deb \
+                 https://github.com/intel/compute-runtime/releases/download/26.44.40734.8/libze-intel-gpu1_26.44.40734.8-0_amd64.deb \
+                 https://github.com/intel/compute-runtime/releases/download/26.44.40734.8/intel-ocloc_26.44.40734.8-0_amd64.deb"
+MD5SUM_x86_64="abc84017dc42f3c1cf790a472564afff \
+               30eab9a9ef4522c0935ef7922b0b17a6 \
+               91b02411e28b486bb1aa7f72e967eed4"
+REQUIRES="intel-graphics-compiler level-zero"
+MAINTAINER="danix"
+EMAIL="danix@danix.xyz"
