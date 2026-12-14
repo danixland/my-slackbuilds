@@ -1,0 +1,8 @@
+packageurl-python is a Python library to parse and build Package URLs
+(purl), the standard identifier for software packages across
+ecosystems, as used by SBOM formats such as CycloneDX and SPDX.
+
+It is a dependency of python3-python-sbom.
+
+This package builds from the PyPI source distribution. It has no
+external dependencies.

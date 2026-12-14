@@ -300,3 +300,7 @@ prefix = "v"
 [python3-zipremove]
 source = "pypi"
 pypi = "zipremove"
+
+[python3-packageurl-python]
+source = "pypi"
+pypi = "packageurl-python"
