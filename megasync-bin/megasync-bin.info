@@ -1,12 +1,12 @@
 PRGNAM="megasync-bin"
-VERSION="7.0.0.3"
+VERSION="7.0.1.0"
 HOMEPAGE="https://mega.io/desktop"
 DOWNLOAD="https://mega.nz/linux/repo/Debian_13/amd64/megasync-Debian_13_amd64.deb \
           https://mega.nz/linux/repo/Debian_13/amd64/dolphin-megasync-Debian_13_amd64.deb \
           https://mega.nz/linux/repo/Debian_13/amd64/thunar-megasync-Debian_13_amd64.deb"
-MD5SUM="25cd4a4f31ac5220ab19a190b31a9ebe \
-        0917cb242b0f388f1ab01f6d44b76891 \
-        5270041c4b5b23990d522390fafa551e"
+MD5SUM="6317dd61cbec430a4cb6b0cc05910e36 \
+        63fb7bb80cc44cef820bba6f3902c151 \
+        e04e1e2c7bceff8e779673c2d7995442"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""
 REQUIRES=""
