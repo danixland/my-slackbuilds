@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                           |-----handy-ruler------------------------------------------------------|
+python3-python-sbom-backend: python3-python-sbom-backend (PEP 517 SBOM wrapper backend)
+python3-python-sbom-backend:
+python3-python-sbom-backend: python-sbom-backend is the build backend of the tox-dev
+python3-python-sbom-backend: python-sbom project. It wraps the real build backend named
+python3-python-sbom-backend: after the colon in build-backend, lets it build the wheel,
+python3-python-sbom-backend: then writes a PEP 770 CycloneDX SBOM into the wheel's
+python3-python-sbom-backend: .dist-info before returning it.
+python3-python-sbom-backend:
+python3-python-sbom-backend: Homepage: https://github.com/tox-dev/python-sbom
+python3-python-sbom-backend:
+python3-python-sbom-backend:

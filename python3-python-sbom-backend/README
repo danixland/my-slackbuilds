@@ -1,0 +1,16 @@
+python3-python-sbom-backend (PEP 517 SBOM wrapper backend)
+
+python-sbom-backend is the build backend of the tox-dev python-sbom
+project. It wraps the real build backend named after the colon in
+build-backend (e.g. python_sbom_backend:hatchling wraps hatchling),
+lets it build the wheel, then writes a PEP 770 CycloneDX SBOM into the
+wheel's .dist-info before returning it.
+
+It is needed by tox-dev packages whose pyproject.toml switched from the
+old python-sbom hatchling hook plugin to the wrapper backend, e.g.
+platformdirs 4.16.0.
+
+AI ASSISTANCE:
+Parts of this SlackBuild were prepared with the assistance of AI coding
+tools. All changes were reviewed and tested by the maintainer, who takes
+full responsibility for the submitted files.
