@@ -1,16 +1,16 @@
 PRGNAM="intel-graphics-compiler"
-VERSION="2.43.9"
+VERSION="2.44.5"
 HOMEPAGE="https://github.com/intel/intel-graphics-compiler"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/intel/intel-graphics-compiler/releases/download/v2.43.9/intel-igc-core-2_2.43.9+23453_amd64.deb \
-                 https://github.com/intel/intel-graphics-compiler/releases/download/v2.43.9/intel-igc-core-devel_2.43.9+23453_amd64.deb \
-                 https://github.com/intel/intel-graphics-compiler/releases/download/v2.43.9/intel-igc-opencl-2_2.43.9+23453_amd64.deb \
-                 https://github.com/intel/intel-graphics-compiler/releases/download/v2.43.9/intel-igc-opencl-devel_2.43.9+23453_amd64.deb"
-MD5SUM_x86_64="4041f07f8f74ddb1fed8ee62926249b0 \
-               dcf09346695e08d2ab12b993d51e3e4a \
-               773182571c96e81ef5a5c290d11784e4 \
-               adb28aff8f24aeefd812f1b8a38b4703"
+DOWNLOAD_x86_64="https://github.com/intel/intel-graphics-compiler/releases/download/v2.44.5/intel-igc-core-2_2.44.5+23801_amd64.deb \
+                 https://github.com/intel/intel-graphics-compiler/releases/download/v2.44.5/intel-igc-core-devel_2.44.5+23801_amd64.deb \
+                 https://github.com/intel/intel-graphics-compiler/releases/download/v2.44.5/intel-igc-opencl-2_2.44.5+23801_amd64.deb \
+                 https://github.com/intel/intel-graphics-compiler/releases/download/v2.44.5/intel-igc-opencl-devel_2.44.5+23801_amd64.deb"
+MD5SUM_x86_64="9f746f2c0b8e2b70a8f0418d6bfeb756 \
+               806792a0dd15faa273b4139d9627d145 \
+               036614af1d756076166482bebbcd19ad \
+               6f77325bbbe48b894abcd451337b537e"
 REQUIRES=""
 MAINTAINER="danix"
 EMAIL="danix@danix.xyz"
