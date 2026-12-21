@@ -190,23 +190,30 @@ github = "shader-slang/slang"
 use_latest_release = true
 prefix = "v"
 
+# slacker upstream versions its components separately (see the repo finding):
+# the packages' VERSION follows the release tag line 0.14.x_beta.N; the gui
+# (currently 7.0.0) and flatpak (currently 2.0.0) component tags are read from
+# the release assets at bump time (gui: combined source, flatpak: FLATVER).
 [slacker]
 source = "gitea"
 host = "forge.slackware.nl"
 gitea = "rizitis/slacker"
 use_max_tag = true
+include_regex = "0\\..*_beta\\..*"
 
 [slacker-flatpak]
 source = "gitea"
 host = "forge.slackware.nl"
 gitea = "rizitis/slacker"
 use_max_tag = true
+include_regex = "0\\..*_beta\\..*"
 
 [slacker-gui]
 source = "gitea"
 host = "forge.slackware.nl"
 gitea = "rizitis/slacker"
 use_max_tag = true
+include_regex = "0\\..*_beta\\..*"
 
 ["stable-diffusion.cpp-vulkan"]
 source = "github"
@@ -308,6 +315,10 @@ pypi = "packageurl-python"
 [python3-python-sbom]
 source = "pypi"
 pypi = "python-sbom"
+
+[python3-python-sbom-backend]
+source = "pypi"
+pypi = "python-sbom-backend"
 
 [pywal]
 source = "github"

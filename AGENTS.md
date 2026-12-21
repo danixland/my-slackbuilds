@@ -355,6 +355,17 @@ trusting them, since upstream tooling fixes can retire a false positive.
   (python3-platformdirs did until 2026-12-14). For packages taken from
   the SBo tree through a slackrepo hint (e.g. python3-filelock 4.5.3),
   the hint adds `ADDREQUIRES="python3-python-sbom"`.
+- Since python-sbom 0.7.0 (found 2026-12-21, platformdirs 4.16.0) the
+  hatchling hook no longer ships inside python-sbom: it moved to the
+  separate `python-sbom-backend` distribution, and tox-dev projects
+  switched their pyproject to `build-backend =
+  "python_sbom_backend:hatchling"` requiring `python-sbom-backend>=0.1`
+  (the wrapper itself still demands `python-sbom>=0.6` at build time, so
+  both are needed in REQUIRES). python-sbom-backend is packaged here as
+  python3-python-sbom-backend. Its pyproject declares `uv_build`, which
+  on SBo would mean building the uv binary (maturin, Rust), so the
+  SlackBuild builds it with `uv build` (SBo uv-bin 0.13.x carries the
+  embedded backend, no network) and installs with python3-installer.
 
 ### sbopkglint 35-desktop: intent.cache in the desktop dir
 
@@ -396,3 +407,18 @@ trusting them, since upstream tooling fixes can retire a false positive.
   whose `slacker-gui/` matched the separate gui-7.0.0 tarball file for
   file; if they ever diverge, switch it to the gui tarball with its own
   version variable. Check each `<asset>.md5` against the downloads.
+- Since 0.14.7_beta.7 (found 2026-12-21) upstream stopped publishing the
+  per-component source tarballs: the release ships only the combined
+  `slacker-<ver>-source.tar.gz` (top dir with `slacker-cli/` and
+  `slacker-gui/`, byte-identical to the tag tree) plus vendors.tar.gz.
+  slacker (cli) therefore switched to the combined tarball too: extract
+  it and `cd` into `slacker-cli/` inside. The combined tarball has no
+  `slacker-flatpak/`; the flatpak dir is unchanged since 0.14.6 (verified
+  by git-blob hash against the release commit), so slacker-flatpak keeps
+  the 0.14.6_beta.7 asset URLs (unchanged content, FLATVER 2.0.0) with
+  VERSION bumped to the current release tag.
+- nvchecker note: include_regex is applied with re.fullmatch against the
+  version string, so patterns must not carry ^ anchors and must cover the
+  whole version. The three stanzas use `0\..*_beta\..*` to follow the
+  release tag line; the gui (7.x) and flatpak (2.x) component tags are
+  read from the release assets at bump time.
