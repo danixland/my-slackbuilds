@@ -26,9 +26,9 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=ak820-ctl
 SRCNAM=EPOMAKER-Ajazz-AK820-Pro
-VERSION=${VERSION:-0.1.0+git20260414}
+VERSION=${VERSION:-0.1.0+git20261212}
 # Upstream has no tags; VERSION is Cargo.toml's version plus the commit date.
-COMMIT=${COMMIT:-156be8220a82b091251178382a3b5058fb41014c}
+COMMIT=${COMMIT:-a718b7cef5e57b3c74f2d22f951d8e4c6f1191f9}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}

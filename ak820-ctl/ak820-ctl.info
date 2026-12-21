@@ -1,7 +1,7 @@
 PRGNAM="ak820-ctl"
-VERSION="0.1.0+git20260414"
+VERSION="0.1.0+git20261212"
 HOMEPAGE="https://github.com/gohv/EPOMAKER-Ajazz-AK820-Pro"
-DOWNLOAD="https://github.com/gohv/EPOMAKER-Ajazz-AK820-Pro/archive/156be8220a82b091251178382a3b5058fb41014c/EPOMAKER-Ajazz-AK820-Pro-156be8220a82b091251178382a3b5058fb41014c.tar.gz \
+DOWNLOAD="https://github.com/gohv/EPOMAKER-Ajazz-AK820-Pro/archive/a718b7cef5e57b3c74f2d22f951d8e4c6f1191f9/EPOMAKER-Ajazz-AK820-Pro-a718b7cef5e57b3c74f2d22f951d8e4c6f1191f9.tar.gz \
           https://static.crates.io/crates/ab_glyph/ab_glyph-0.2.32.crate \
           https://static.crates.io/crates/ab_glyph_rasterizer/ab_glyph_rasterizer-0.1.10.crate \
           https://static.crates.io/crates/accesskit/accesskit-0.17.1.crate \
@@ -475,7 +475,7 @@ DOWNLOAD="https://github.com/gohv/EPOMAKER-Ajazz-AK820-Pro/archive/156be8220a82b
           https://static.crates.io/crates/zvariant/zvariant-4.2.0.crate \
           https://static.crates.io/crates/zvariant_derive/zvariant_derive-4.2.0.crate \
           https://static.crates.io/crates/zvariant_utils/zvariant_utils-2.1.0.crate"
-MD5SUM="0d29daff19780d917c41505562e8a474 \
+MD5SUM="7dce8a12d07344287e16955b6b60d67a \
         c84a3bcbbc538026edb9b329a2da8c4f \
         1b44c125ef14f84aea92f7d95d663961 \
         143c20e6fcdb09ca68a20c1908c79088 \
