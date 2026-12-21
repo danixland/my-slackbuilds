@@ -26,16 +26,16 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=stable-diffusion.cpp-vulkan
 SRCNAM=stable-diffusion.cpp
-VERSION=${VERSION:-1245}
+VERSION=${VERSION:-1278}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
 # Upstream tags are master-<build>-<shortcommit>; the submodules are pinned
 # by the commits recorded in the tagged tree. Bump all three together.
-COMMIT=${COMMIT:-42c0a99}
-GGMLCOMMIT=${GGMLCOMMIT:-5db9ef67837ac4595b7d1470ef8070bf6c69b0f3}
-WEBUICOMMIT=${WEBUICOMMIT:-27431f9f2fce4b77cff3b53471812ae7610f8724}
+COMMIT=${COMMIT:-f5917dd}
+GGMLCOMMIT=${GGMLCOMMIT:-a40bdf1511f543cf722e34be2378e80351c90835}
+WEBUICOMMIT=${WEBUICOMMIT:-0a1780f215c4539807c8586264e3f085582d9948}
 SRCVER=master-$VERSION-$COMMIT
 
 if [ -z "$ARCH" ]; then

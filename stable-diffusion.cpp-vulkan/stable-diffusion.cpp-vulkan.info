@@ -1,5 +1,5 @@
 PRGNAM="stable-diffusion.cpp-vulkan"
-VERSION="1245"
+VERSION="1278"
 HOMEPAGE="https://github.com/leejet/stable-diffusion.cpp"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
