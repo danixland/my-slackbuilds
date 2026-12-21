@@ -5,8 +5,7 @@ recognition (ASR) model, plus NVIDIA Parakeet models.
   - AVX intrinsics support for x86 architectures
   - Mixed F16 / F32 precision
   - Integer quantization support
-  - Vulkan and OpenVINO GPU backends
-  - OpenVINO encoder support
+  - Vulkan GPU backend
 
 Installs whisper-cli, whisper-server, whisper-bench, whisper-quantize,
 whisper-vad-speech-segments, parakeet-cli and parakeet-quantize, plus
@@ -16,11 +15,8 @@ whisper-command (voice commands), whisper-talk-llama and whisper-lsp.
 The tools decode input audio through ffmpeg, so any format ffmpeg reads
 is accepted, not only WAV, MP3 and FLAC.
 
-OpenVINO support is built in. The encoder must be converted to OpenVINO
-IR format first, see "OpenVINO Support" in the bundled README.md.
-
-Both GPU backends are built in; whisper uses the first GPU device it
-finds. Pick one with whisper-cli -dev N (the startup log lists the
-devices) and compare the timings it prints at exit.
+whisper uses the first GPU device it finds. Pick another with
+whisper-cli -dev N (the startup log lists the devices), or run on the
+CPU with -ng.
 
 OpenBLAS is autodetected: if installed, it is used for the BLAS backend.

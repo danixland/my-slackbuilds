@@ -84,10 +84,6 @@ find -L . \
 
 pkg-config openblas && BLAS="-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS"
 
-# openvino installs under its own prefix, off the default linker path, so
-# point cmake at its config and bake its library dir into the rpath.
-OVDIR=/usr/share/openvino/runtime
-
 mkdir -p build
 cd build
   cmake \
@@ -101,13 +97,9 @@ cd build
     -DGGML_BUILD_EXAMPLES=OFF \
     -DGGML_BUILD_TESTS=OFF \
     -DGGML_VULKAN=ON \
-    -DGGML_OPENVINO=ON \
     -DWHISPER_SDL2=ON \
     -DWHISPER_COMMON_FFMPEG=ON \
     $BLAS \
-    -DWHISPER_OPENVINO=ON \
-    -DOpenVINO_DIR=$OVDIR/cmake \
-    -DCMAKE_INSTALL_RPATH=$OVDIR/lib/intel64 \
     -DCMAKE_BUILD_TYPE=Release ..
   make
   make install/strip DESTDIR=$PKG
