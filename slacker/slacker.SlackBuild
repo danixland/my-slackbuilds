@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=slacker
-VERSION=${VERSION:-0.14.6_beta.7}
+VERSION=${VERSION:-0.14.7_beta.7}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -74,9 +74,9 @@ set -e
 rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
-rm -rf $PRGNAM-cli-$SRCVER-source
-tar xvf $CWD/$PRGNAM-cli-$SRCVER-source.tar.gz
-cd $PRGNAM-cli-$SRCVER-source
+rm -rf $PRGNAM-$SRCVER-source
+tar xvf $CWD/slacker-$SRCVER-source.tar.gz
+cd $PRGNAM-$SRCVER-source
 chown -R root:root .
 find . ! -type l    -a \( \
   \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
