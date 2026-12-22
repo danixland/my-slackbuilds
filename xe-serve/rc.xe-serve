@@ -34,8 +34,13 @@ CONTEXT=65536 # size of context
 LOG_FILE=/var/log/xe-serve/server.log
 PID_FILE=/run/xe-serve.pid
 STOP_TIMEOUT=30 # seconds to wait for a clean shutdown
+# MiB of VRAM to leave free. xe-serve does not count what other programs use,
+# and the GPU can hang when the card is full. Raise it if the card also drives
+# a busy desktop, lower it to 1024 (upstream's default) if it drives none.
+VRAM_RESERVE=2048
 XE_ARGS="--host $HOST --port $PORT \
          --max-seq $CONTEXT \
+         --vram-reserve-mb $VRAM_RESERVE \
          --no-update-check"
 
 # Models selectable by name: rc.xe-serve start <name>
@@ -58,9 +63,6 @@ select_model() {
                         ;;
                 gemma4)
                         MODEL=$MODELS_DIR/gemma-4-26B-A4B-it-INT4-G16
-                        # With unlimited locked memory the GPU hung on the first
-                        # request in 4 of 13 starts, with 8 MiB in 0 of 16.
-                        ulimit -l 8192
                         # bf16-shared halves the context's VRAM, so 128K fits where
                         # bf16 fits 64K. This --max-seq overrides CONTEXT.
                         XE_ARGS="$XE_ARGS --moe-cache-slots auto \
