@@ -9,10 +9,13 @@ in system RAM.
 It loads EXL3 and XeBit checkpoints, not GGUF files.
 
 Configuration: edit the variables at the top of /etc/rc.d/rc.xe-serve
-(at least RUNAS_USER and MODEL), then:
+(at least RUNAS_USER and MODELS_DIR), then:
 
   chmod +x /etc/rc.d/rc.xe-serve
   /etc/rc.d/rc.xe-serve start
+
+start and restart take an optional model name, for example "restart
+gemma4". The names and their options are in select_model in the script.
 
 To start it at boot, add this to /etc/rc.d/rc.local:
 
