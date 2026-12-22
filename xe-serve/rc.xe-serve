@@ -47,6 +47,7 @@ select_model() {
         case "$1" in
                 qwen4)
                         # needs its host table, and gains speed from the MTP drafter
+                        ulimit -l unlimited # lets it pin the host table in RAM
                         MODEL=$MODELS_DIR/Qwen4-35B-A3B-exl3-3.65
                         PLE=$MODELS_DIR/Qwen4-35B-A3B-PLE
                         XE_ARGS="$XE_ARGS --no-vision --kv-quant int8 \
@@ -57,7 +58,13 @@ select_model() {
                         ;;
                 gemma4)
                         MODEL=$MODELS_DIR/gemma-4-26B-A4B-it-INT4-G16
-                        XE_ARGS="$XE_ARGS --moe-cache-slots auto"
+                        # With unlimited locked memory the GPU hung on the first
+                        # request in 4 of 13 starts, with 8 MiB in 0 of 16.
+                        ulimit -l 8192
+                        # bf16-shared halves the context's VRAM, so 128K fits where
+                        # bf16 fits 64K. This --max-seq overrides CONTEXT.
+                        XE_ARGS="$XE_ARGS --moe-cache-slots auto \
+                                 --max-seq 131072 --kv-dtype bf16-shared"
                         ;;
                 *)
                         echo "unknown model '$1', available: $MODEL_NAMES" >&2
@@ -104,9 +111,8 @@ case "$1" in
                 mkdir -p $(dirname $LOG_FILE)
                 touch $LOG_FILE
                 chown -R ${RUNAS_USER}:${RUNAS_GROUP} $(dirname $LOG_FILE)
-                # Lets the server pin its host tables in RAM. setpriv and not su,
-                # because a PAM session could reset the limit.
-                ulimit -l unlimited
+                # setpriv and not su, because a PAM session could reset the
+                # locked memory limit select_model sets.
                 cd /
                 setpriv --reuid=$RUNAS_USER --regid=$RUNAS_GROUP --init-groups --reset-env \
                         nohup $XESRV serve --model "$MODEL" $XE_ARGS >> $LOG_FILE 2>&1 < /dev/null &

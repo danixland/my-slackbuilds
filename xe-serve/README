@@ -21,9 +21,9 @@ To start it at boot, add this to /etc/rc.d/rc.local:
 
   [ -x /etc/rc.d/rc.xe-serve ] && /etc/rc.d/rc.xe-serve start
 
-The script raises the locked memory limit, so that large host tables
-can be pinned in RAM. The server takes most of the VRAM: stop any other
-inference server using the same card first.
+For qwen4 the script raises the locked memory limit, so that its large
+host table can be pinned in RAM. The server takes most of the VRAM:
+stop any other inference server using the same card first.
 
 Do not use "xe-serve update": it installs a second copy in ~/.local
 instead of updating this package.
