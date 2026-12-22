@@ -1,0 +1,26 @@
+xe-serve (LLM inference server for Intel Arc Battlemage)
+
+xe-serve is a standalone C++20 LLM inference engine built directly on
+Intel Level Zero, with GPU kernels tuned for discrete Arc Battlemage
+cards (B570, B580, Pro B50/B60/B65/B70). It serves OpenAI and Anthropic
+compatible APIs. Experts of MoE models that do not fit in VRAM are kept
+in system RAM.
+
+It loads EXL3 and XeBit checkpoints, not GGUF files.
+
+Configuration: edit the variables at the top of /etc/rc.d/rc.xe-serve
+(at least RUNAS_USER and MODEL), then:
+
+  chmod +x /etc/rc.d/rc.xe-serve
+  /etc/rc.d/rc.xe-serve start
+
+To start it at boot, add this to /etc/rc.d/rc.local:
+
+  [ -x /etc/rc.d/rc.xe-serve ] && /etc/rc.d/rc.xe-serve start
+
+The script raises the locked memory limit, so that large host tables
+can be pinned in RAM. The server takes most of the VRAM: stop any other
+inference server using the same card first.
+
+Do not use "xe-serve update": it installs a second copy in ~/.local
+instead of updating this package.

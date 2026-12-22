@@ -1,0 +1,113 @@
+#!/bin/sh
+
+# Copyright 2026 danix <danix@danix.xyz>
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# SERVER OPTIONS
+# run "xe-serve serve --help" for the full list
+
+RUNAS_USER= # unprivileged user running the server, needs access to /dev/dri
+RUNAS_GROUP=users
+XESRV=/usr/bin/xe-serve
+MODEL= # directory of an EXL3 or XeBit checkpoint, not a GGUF file
+HOST=127.0.0.1 # ip to bind the server to
+PORT=8181 # port for the server to listen to
+CONTEXT=65536 # size of context
+LOG_FILE=/var/log/xe-serve/server.log
+PID_FILE=/run/xe-serve.pid
+STOP_TIMEOUT=30 # seconds to wait for a clean shutdown
+XE_ARGS="--host $HOST --port $PORT \
+         --max-seq $CONTEXT \
+         --no-update-check"
+
+# Qwen4-35B-A3B on a 12 GB card also needs its host table, and gains speed
+# from the MTP drafter. Set the path and uncomment:
+#PLE=/path/to/Qwen4-35B-A3B-PLE
+#XE_ARGS="$XE_ARGS --no-vision --kv-quant int8 \
+#         --ngram-table $PLE/ngram_int8_row128.bin \
+#         --moe-cache-slots auto --moe-host-gb 14 \
+#         --moe-hot-profile /var/log/xe-serve/qwen4.xeh1 \
+#         --mtp-weights $PLE/qwen4_mtp_1207_xebit4.safetensors --mtp-k 2"
+
+running() {
+        PID=$(cat $PID_FILE 2>/dev/null) && [ "$(cat /proc/$PID/comm 2>/dev/null)" = "xe-serve" ]
+}
+
+case "$1" in
+        stop)
+                if ! running; then
+                        echo "xe-serve is not running..."
+                        exit 1
+                fi
+                echo "Stopping xe-serve..."
+                kill $PID
+                # wait, so the VRAM is free for whatever starts next
+                while running && [ $STOP_TIMEOUT -gt 0 ]; do
+                        sleep 1
+                        STOP_TIMEOUT=$((STOP_TIMEOUT - 1))
+                done
+                if running; then
+                        echo "xe-serve (pid $PID) is still running" >&2
+                        exit 1
+                fi
+                rm -f $PID_FILE
+                ;;
+        start)
+                if running; then
+                        echo "xe-serve is already running"
+                        exit 1
+                fi
+                if [ -z "$RUNAS_USER" ] || [ ! -d "$MODEL" ]; then
+                        echo "Set RUNAS_USER and MODEL in $0 first" >&2
+                        exit 1
+                fi
+                echo "Starting xe-serve..."
+                mkdir -p $(dirname $LOG_FILE)
+                touch $LOG_FILE
+                chown -R ${RUNAS_USER}:${RUNAS_GROUP} $(dirname $LOG_FILE)
+                # Lets the server pin its host tables in RAM. setpriv and not su,
+                # because a PAM session could reset the limit.
+                ulimit -l unlimited
+                cd /
+                setpriv --reuid=$RUNAS_USER --regid=$RUNAS_GROUP --init-groups --reset-env \
+                        nohup $XESRV serve --model "$MODEL" $XE_ARGS >> $LOG_FILE 2>&1 < /dev/null &
+                echo $! > $PID_FILE
+                sleep 1
+                $0 status
+                ;;
+        restart)
+                $0 stop
+                $0 start
+                ;;
+        status)
+                if ! running; then
+                        echo "xe-serve is not running, see $LOG_FILE"
+                        exit 1
+                elif curl -sf -m 5 -o /dev/null http://${HOST}:${PORT}/health; then
+                        echo "xe-serve is running, API at http://${HOST}:${PORT}/v1"
+                else
+                        echo "xe-serve is loading the model (can take minutes), see $LOG_FILE"
+                fi
+                ;;
+        *)
+                echo "usage: $0 { start | stop | status | restart }" >&2
+                exit 1
+                ;;
+esac

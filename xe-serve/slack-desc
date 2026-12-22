@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+        |-----handy-ruler------------------------------------------------------|
+xe-serve: xe-serve (LLM inference server for Intel Arc Battlemage)
+xe-serve:
+xe-serve: Standalone C++20 LLM inference engine built directly on Intel Level
+xe-serve: Zero, with GPU kernels tuned for discrete Arc Battlemage cards
+xe-serve: (B570, B580, Pro B50/B60/B65/B70). Runs EXL3 and XeBit checkpoints,
+xe-serve: keeps MoE experts that do not fit in VRAM in system RAM, and serves
+xe-serve: OpenAI and Anthropic compatible APIs.
+xe-serve:
+xe-serve: Home: https://github.com/SergiioB/xe-serve
+xe-serve:
+xe-serve:

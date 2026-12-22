@@ -349,3 +349,9 @@ prefix = "v"
 source = "github"
 github = "intel/compute-runtime"
 use_latest_release = true
+
+[xe-serve]
+source = "github"
+github = "SergiioB/xe-serve"
+use_latest_release = true
+prefix = "v"
