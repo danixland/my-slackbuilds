@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=xe-serve
-VERSION=${VERSION:-0.18.0}
+VERSION=${VERSION:-0.19.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -63,15 +63,16 @@ cd $TMP
 rm -rf $PRGNAM-$VERSION
 tar xvf $CWD/$PRGNAM-$VERSION.tar.gz --no-same-owner
 cd $PRGNAM-$VERSION
+# Upstream's prebuilt GPU kernels. Building them here fails when the installed
+# intel-graphics-compiler differs from the one upstream tunes for: a kernel
+# that spills registers aborts the build (0.19.0 does with IGC 2.44.5).
+tar xvf $CWD/$PRGNAM-kernels-v$VERSION.tar.gz --no-same-owner -C kernels
 find . ! -type l    -a \( \
   \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
   \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
 
-# GPU kernels: compile the modules upstream marks as required. The script
-# aborts if any kernel spills registers (that would make it slow).
-KERNEL_STEMS="$(sed -n 's/^KERNEL_STEMS="\(.*\)"$/\1/p' install.sh)"
-[ -n "$KERNEL_STEMS" ]
-ONLY_STEMS="${KERNEL_STEMS// /,}" bash kernels/build_all.sh
+# Abort if the kernel pack lacks a module this version requires.
+bash install.sh --verify-kernel-dir kernels
 
 mkdir -p build
 cd build
@@ -87,10 +88,7 @@ cd ..
 LIBDIR=/usr/lib$LIBDIRSUFFIX/$PRGNAM
 mkdir -p $PKG$LIBDIR/kernels $PKG/usr/bin
 install -s -m 0755 build/xe-serve $PKG$LIBDIR/xe-serve
-for i in $KERNEL_STEMS; do
-  install -m 0644 kernels/$i.spv kernels/${i}_bmg_g21.bin \
-    kernels/${i}_bmg_g31.bin $PKG$LIBDIR/kernels
-done
+install -m 0644 kernels/*.spv kernels/*.bin $PKG$LIBDIR/kernels
 ln -s ../lib$LIBDIRSUFFIX/$PRGNAM/xe-serve $PKG/usr/bin/xe-serve
 
 mkdir -p $PKG/etc/rc.d

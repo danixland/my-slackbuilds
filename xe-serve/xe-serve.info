@@ -1,10 +1,12 @@
 PRGNAM="xe-serve"
-VERSION="0.18.0"
+VERSION="0.19.0"
 HOMEPAGE="https://github.com/SergiioB/xe-serve"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/SergiioB/xe-serve/archive/v0.18.0/xe-serve-0.18.0.tar.gz"
-MD5SUM_x86_64="d81eda4e25d6bb7b0969d804c8e2305e"
+DOWNLOAD_x86_64="https://github.com/SergiioB/xe-serve/archive/v0.19.0/xe-serve-0.19.0.tar.gz \
+                 https://github.com/SergiioB/xe-serve/releases/download/v0.19.0/xe-serve-kernels-v0.19.0.tar.gz"
+MD5SUM_x86_64="754141148820c5f66305dad3b51378db \
+               0cbeb062271b9ceccf360e2a3a126222"
 REQUIRES="intel-compute-runtime"
 MAINTAINER="danix"
 EMAIL="danix@danix.xyz"

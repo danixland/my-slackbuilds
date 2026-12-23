@@ -6,6 +6,8 @@ cards (B570, B580, Pro B50/B60/B65/B70). It serves OpenAI and Anthropic
 compatible APIs. Experts of MoE models that do not fit in VRAM are kept
 in system RAM.
 
+The GPU kernels are upstream's prebuilt ones, not compiled here.
+
 It loads EXL3 and XeBit checkpoints, not GGUF files.
 
 Configuration: edit the variables at the top of /etc/rc.d/rc.xe-serve
