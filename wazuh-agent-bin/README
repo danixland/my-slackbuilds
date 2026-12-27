@@ -1,0 +1,38 @@
+Wazuh is an open source security monitoring platform. This is its agent:
+it collects logs, watches files for changes, audits the configuration
+and sends the results to a Wazuh server. It is repackaged from the
+official RPM.
+
+The agent must not be newer than the server. Check the server's version
+before upgrading.
+
+The package needs the "wazuh" user and group:
+
+  groupadd -g 333 wazuh
+  useradd -u 333 -g 333 -d /var/ossec -s /bin/false wazuh
+
+333 is also the id of the ossec user from SlackBuilds.org. To use
+another one, build with:
+
+  WAZUH_UID=334 WAZUH_GID=334 ./wazuh-agent-bin.SlackBuild
+
+Before the first start, replace MANAGER_IP in /var/ossec/etc/ossec.conf
+with the address of the server. The agent then registers itself, with
+the hostname as its name. To choose the name, register it by hand first:
+
+  /var/ossec/bin/agent-auth -m <server> -A <name>
+
+To start the agent at boot, add this to /etc/rc.d/rc.local:
+
+  if [ -x /etc/rc.d/rc.wazuh-agent ]; then
+    /etc/rc.d/rc.wazuh-agent start
+  fi
+
+And to /etc/rc.d/rc.local_shutdown:
+
+  if [ -x /etc/rc.d/rc.wazuh-agent ]; then
+    /etc/rc.d/rc.wazuh-agent stop
+  fi
+
+Upgrades keep the configuration and the agent's key. Restart the agent
+after an upgrade.

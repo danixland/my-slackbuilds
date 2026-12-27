@@ -355,3 +355,11 @@ source = "github"
 github = "SergiioB/xe-serve"
 use_latest_release = true
 prefix = "v"
+
+# Stays on 4.14 because the agent must not be newer than the server.
+[wazuh-agent-bin]
+source = "github"
+github = "wazuh/wazuh"
+use_max_tag = true
+include_regex = "v4\\.14\\.\\d+"
+prefix = "v"

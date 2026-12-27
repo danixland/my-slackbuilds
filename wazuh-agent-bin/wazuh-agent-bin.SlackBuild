@@ -1,0 +1,134 @@
+#!/bin/bash
+
+# Slackware build script for wazuh-agent-bin
+
+# Copyright 2026 danix <danix@danix.xyz>
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cd $(dirname $0) ; CWD=$(pwd)
+
+PRGNAM=wazuh-agent-bin
+SRCNAM=wazuh-agent
+VERSION=${VERSION:-4.14.12}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+ARCH=${ARCH:-x86_64}
+
+if [ "$ARCH" != "x86_64" ]; then
+  echo "ERROR: $PRGNAM is only available for x86_64."
+  exit 1
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+# Numeric, so the build host does not need the wazuh user. See the README.
+WAZUH_UID=${WAZUH_UID:-333}
+WAZUH_GID=${WAZUH_GID:-333}
+
+set -e
+
+RPM=$CWD/$SRCNAM-$VERSION-1.$ARCH.rpm
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $PKG
+rpm2cpio $RPM | cpio -idm --quiet
+
+# Upstream's scripts that write the default configuration
+SCRIPTS=$PKG/var/ossec/packages_files/agent_installation_scripts
+bash $SCRIPTS/gen_ossec.sh conf agent slackware 15.0 /var/ossec > ossec.conf.new
+cat >> ossec.conf.new << 'EOC'
+
+<ossec_config>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/messages</location>
+  </localfile>
+
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/secure</location>
+  </localfile>
+
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/syslog</location>
+  </localfile>
+
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/ossec/logs/active-responses.log</location>
+  </localfile>
+</ossec_config>
+EOC
+
+# The audit policy for distributions without one of their own
+cat var/ossec/tmp/sca-$VERSION-1-tmp/generic/sca_distro_independent_linux.yml \
+  > var/ossec/ruleset/sca/sca_distro_independent_linux.yml
+
+rm -rf var/ossec/packages_files var/ossec/tmp/sca-* var/ossec/var/selinux \
+  usr/lib etc/rc.d/init.d
+
+# The permissions are part of the agent's security, so upstream's modes stay
+# as they are. The archive has no owners, only the RPM header does.
+chown -R root:root .
+rpm -qp --nosignature --qf '[%{FILEUSERNAME}:%{FILEGROUPNAME} %{FILENAMES}\n]' $RPM |
+  sed "s/^wazuh:/$WAZUH_UID:/; s/^\([^ ]*\):wazuh /\1:$WAZUH_GID /" |
+  while read owner file; do
+    if [ -e "$PKG$file" ]; then chown "$owner" "$PKG$file"; fi
+  done
+chown root:$WAZUH_GID var/ossec/ruleset/sca/*
+chmod 640 var/ossec/ruleset/sca/*
+
+# doinst.sh puts these in place only where they do not exist yet. client.keys
+# is the agent's identity: a plain file here would erase it on every upgrade.
+cd var/ossec
+mv $PKG/ossec.conf.new etc/ossec.conf.new
+mv etc/client.keys etc/client.keys.new
+mv etc/local_internal_options.conf etc/local_internal_options.conf.new
+: > logs/active-responses.log.new
+chown root:$WAZUH_GID etc/ossec.conf.new
+chown $WAZUH_UID:$WAZUH_GID logs/active-responses.log.new
+chmod 660 etc/ossec.conf.new logs/active-responses.log.new
+cd $PKG
+
+mkdir -p etc/rc.d
+cat $CWD/rc.wazuh-agent > etc/rc.d/rc.wazuh-agent.new
+chmod 755 etc/rc.d/rc.wazuh-agent.new
+
+mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+cat $CWD/README > $PKG/usr/doc/$PRGNAM-$VERSION/README
+cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+cat $CWD/doinst.sh > $PKG/install/doinst.sh
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

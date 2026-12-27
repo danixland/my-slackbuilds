@@ -1,0 +1,12 @@
+#!/bin/sh
+# Start/stop/restart the Wazuh agent
+
+case "$1" in
+  start|stop|restart|status)
+    exec /var/ossec/bin/wazuh-control "$1"
+    ;;
+  *)
+    echo "usage: $0 {start|stop|restart|status}" >&2
+    exit 1
+    ;;
+esac

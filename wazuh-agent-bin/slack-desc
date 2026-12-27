@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+               |-----handy-ruler------------------------------------------------------|
+wazuh-agent-bin: wazuh-agent-bin (security monitoring agent)
+wazuh-agent-bin:
+wazuh-agent-bin: Wazuh is an open source security monitoring platform. This is its
+wazuh-agent-bin: agent: it collects logs, watches files for changes, audits the
+wazuh-agent-bin: configuration and sends the results to a Wazuh server.
+wazuh-agent-bin:
+wazuh-agent-bin: Repackaged from the official RPM.
+wazuh-agent-bin:
+wazuh-agent-bin: Homepage: https://wazuh.com/
+wazuh-agent-bin:
+wazuh-agent-bin:
