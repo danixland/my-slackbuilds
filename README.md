@@ -63,6 +63,7 @@ Each package lives in its own top-level subfolder:
 | python3-zipremove | ✅ | not tested | ❌ | 0.10.0 | 0.10.0 |
 | python3-packageurl-python | ✅ | not tested | ❌ | 0.17.6 | 0.17.6 |
 | python3-python-sbom | ✅ | not tested | ❌ | 0.7.1 | 0.7.1 |
+| python3-python-sbom-backend | ✅ | not tested | ❌ | 0.1.2 | 0.1.2 |
 | pywal | ✅ | not tested | ❌ | 3.8.15 | 3.8.15 |
 | python3-paramiko | ✅ | not tested | ❌ | 5.1.0 | 5.1.0 |
 | python3-jq | ✅ | not tested | ❌ | 1.13.0 | 1.13.0 |
@@ -99,6 +100,7 @@ Each package lives in its own top-level subfolder:
 | slacker-flatpak | ✅ | not tested | ❌ | 0.14.7_beta.7 | 0.14.7_beta.7 |
 | slacker | ✅ | not tested | ❌ | 0.14.7_beta.7 | 0.14.7_beta.7 |
 | signal-cli | ✅ | not tested | ❌ | 0.14.11 | 0.14.11 |
+| wazuh-agent-bin | ✅ | not tested | ❌ | 4.14.12 | 4.14.12 |
 
 > **Note on `quickshell`:** Slackware 15.0 ships Qt5 only, so this package is
 > **Slackware64-current only**. It also relies on private Qt APIs and must be
