@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=python3-kokoro-onnx
-VERSION=${VERSION:-0.6.1}
+VERSION=${VERSION:-0.7.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -83,15 +83,11 @@ find -L . \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
 # Drop espeakng-loader: its bundled libespeak-ng carries a hardcoded CI
-# data path and fails at runtime. Default to the system espeak-ng instead.
+# data path and fails at runtime. Without it upstream's tokenizer finds
+# the system espeak-ng by itself (since 0.7.0).
 sed -i '/"espeakng-loader/d' pyproject.toml
-sed -i \
-  -e '/^import espeakng_loader$/d' \
-  -e 's|espeakng_loader.get_data_path()|"/usr/share/espeak-ng-data"|' \
-  -e "s|espeakng_loader.get_library_path()|\"/usr/lib$LIBDIRSUFFIX/libespeak-ng.so.1\"|" \
-  src/kokoro_onnx/tokenizer.py
-if grep -rq espeakng pyproject.toml src ; then
-  echo "espeakng-loader still referenced, update the sed above" >&2
+if grep -q espeakng pyproject.toml ; then
+  echo "espeakng-loader still required, update the sed above" >&2
   exit 1
 fi
 
