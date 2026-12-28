@@ -22,6 +22,12 @@ github = "kovidgoyal/kitty"
 use_latest_release = true
 prefix = "v"
 
+[kvantum-qt5]
+source = "github"
+github = "tsujan/Kvantum"
+use_latest_release = true
+prefix = "V"
+
 [kvantum-qt6]
 source = "github"
 github = "tsujan/Kvantum"
