@@ -1,11 +1,11 @@
 PRGNAM="stable-diffusion.cpp-vulkan"
-VERSION="1278"
+VERSION="1352"
 HOMEPAGE="https://github.com/leejet/stable-diffusion.cpp"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/leejet/stable-diffusion.cpp/archive/master-1278-f5917dd/stable-diffusion.cpp-master-1278-f5917dd.tar.gz \
-                 https://github.com/leejet/ggml/archive/a40bdf1511f543cf722e34be2378e80351c90835/ggml-a40bdf1511f543cf722e34be2378e80351c90835.tar.gz \
-                 https://github.com/leejet/sdcpp-webui/archive/0a1780f215c4539807c8586264e3f085582d9948/sdcpp-webui-0a1780f215c4539807c8586264e3f085582d9948.tar.gz \
+DOWNLOAD_x86_64="https://github.com/leejet/stable-diffusion.cpp/archive/master-1352-400a530/stable-diffusion.cpp-master-1352-400a530.tar.gz \
+                 https://github.com/leejet/ggml/archive/1b15aef807daf06dd5b1818970f53a1f1855fc73/ggml-1b15aef807daf06dd5b1818970f53a1f1855fc73.tar.gz \
+                 https://github.com/leejet/sdcpp-webui/archive/9e1a84d48956296d3e6241ce2ab9a1fe274c40e1/sdcpp-webui-9e1a84d48956296d3e6241ce2ab9a1fe274c40e1.tar.gz \
                  https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.27.1.tgz \
                  https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz \
                  https://registry.npmjs.org/@babel/parser/-/parser-7.29.2.tgz \
@@ -59,9 +59,9 @@ DOWNLOAD_x86_64="https://github.com/leejet/stable-diffusion.cpp/archive/master-1
                  https://registry.npmjs.org/vite-plugin-singlefile/-/vite-plugin-singlefile-1.0.0.tgz \
                  https://registry.npmjs.org/vue/-/vue-3.5.32.tgz \
                  https://registry.npmjs.org/w3c-keyname/-/w3c-keyname-2.2.8.tgz"
-MD5SUM_x86_64="473e48d7c33e27fed713648a7f3fcfc3 \
-               ca68063e1090f763ed0c9db264c6d480 \
-               fddffa90379cd7198c04f6dead3d6a26 \
+MD5SUM_x86_64="9bad818f49c268503d8eab8a4404b93f \
+               12d76d8e4097e525340f1b51d26ce366 \
+               211f8a82c99ff2768a617242a8b5c0ba \
                4d4a1fff618c8d6cc5aefb31f090d151 \
                d36689646694f29ef27792eb42b1f583 \
                6ad8a1e754e846b63de33440f5ad69fd \
