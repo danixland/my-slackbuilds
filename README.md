@@ -108,7 +108,7 @@ Each package lives in its own top-level subfolder:
 > Slackware 15.0 ships 3.9, so it is **Slackware64-current only**.
 
 > **Note on `kvantum-qt5`:** the official SBo build lags several releases behind
-> upstream (1.1.2 vs 1.1.8), so this repo ships an updated build. It provides the
+> upstream (1.1.2 vs 1.1.9), so this repo ships an updated build. It provides the
 > Qt5 style plugin only (`libkvantum.so`); the kvantummanager GUI and bundled
 > themes come from the `kvantum-qt6` package, which upstream now builds Qt6-only.
 
