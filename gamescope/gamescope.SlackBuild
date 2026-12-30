@@ -72,7 +72,8 @@ cd $TMP
 rm -rf $PRGNAM
 git clone --depth 1 --branch $VERSION https://github.com/ValveSoftware/gamescope
 cd $PRGNAM
-git submodule update --init --recursive
+# blobless: openvr alone is over 500MB with its full history
+git submodule update --init --recursive --filter=blob:none
 chown -R root:root .
 find -L . \
  \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
