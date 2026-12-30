@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+        |-----handy-ruler------------------------------------------------------|
+muchsync: muchsync (synchronize notmuch mail across machines)
+muchsync:
+muchsync: muchsync brings a Maildir indexed by notmuch to several computers, and
+muchsync: keeps the mail files and the notmuch tags the same on all of them,
+muchsync: over ssh. It must be installed on both sides.
+muchsync:
+muchsync: Only new and changed messages and tags are exchanged, and any two
+muchsync: replicas can synchronize with each other.
+muchsync:
+muchsync: Homepage: http://www.muchsync.org/
+muchsync:

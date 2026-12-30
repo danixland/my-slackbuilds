@@ -369,3 +369,8 @@ github = "wazuh/wazuh"
 use_max_tag = true
 include_regex = "v4\\.14\\.\\d+"
 prefix = "v"
+
+[muchsync]
+source = "regex"
+url = "http://www.muchsync.org/src/"
+regex = "muchsync-([0-9.]+)\\.tar\\.gz"

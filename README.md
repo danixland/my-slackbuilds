@@ -101,6 +101,7 @@ Each package lives in its own top-level subfolder:
 | slacker | ✅ | not tested | ❌ | 0.14.7_beta.7 | 0.14.7_beta.7 |
 | signal-cli | ✅ | not tested | ❌ | 0.14.11 | 0.14.11 |
 | wazuh-agent-bin | ✅ | not tested | ❌ | 4.14.12 | 4.14.12 |
+| muchsync | ✅ | ✅ | ❌ | 7 | 7 |
 
 > **Note on `quickshell`:** Slackware 15.0 ships Qt5 only, so this package is
 > **Slackware64-current only**. It also relies on private Qt APIs and must be

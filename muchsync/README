@@ -1,0 +1,21 @@
+muchsync (synchronize notmuch mail across machines)
+
+muchsync brings a Maildir indexed by notmuch to several computers, and
+keeps the mail files and the notmuch tags the same on all of them, over
+ssh. It must be installed on both sides.
+
+To make a copy of the mail on SERVER in ~/inbox, with a new notmuch
+configuration file:
+
+  muchsync --init ~/inbox SERVER
+
+Later, to synchronize in both directions:
+
+  muchsync SERVER
+
+Folder changes are noticed by their time, in whole seconds. Leave more
+than one second between a sync that was interrupted and the next one, or
+messages can be duplicated.
+
+muchsync reads the internal data of notmuch and xapian-core. Rebuild it
+when one of them is updated.
