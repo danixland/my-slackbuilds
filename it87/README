@@ -1,0 +1,31 @@
+it87 (hwmon driver for ITE Super I/O chips)
+
+This is the out-of-tree version of the kernel's it87 driver. It reads
+fan speeds, temperatures and voltages, and controls fans, through the
+ITE Super I/O chips found mostly on Gigabyte motherboards. It supports
+chips the kernel's own driver does not, such as the IT8688E and IT8696E.
+If sensors-detect reports "unknown chip with ID 0x8696" or similar, this
+is the driver to try.
+
+The module is built for the running kernel. To build it for another
+one, whose modules and source must be installed, set KERNEL:
+
+  KERNEL=7.3.11 ./it87.SlackBuild
+
+This is for Slackware -current only: the driver does not compile on
+the 5.15 kernel in Slackware 15.0.
+
+You must rebuild this package every time you upgrade the kernel.
+
+The kernel's own it87.ko is left in place. This one is installed in
+/lib/modules/$KERNEL/updates, which modprobe prefers. To load it:
+
+  /sbin/modprobe it87
+
+To load it on every boot, add that command to
+/etc/rc.d/rc.modules.local
+
+If the driver refuses to load because of an ACPI resource conflict,
+read about ignore_resource_conflict in the README in the package's doc
+directory before using it. The "Sensors configs" directory there has
+labels for the sensors of many Gigabyte boards, for /etc/sensors.d

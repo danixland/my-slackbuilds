@@ -374,3 +374,9 @@ prefix = "v"
 source = "regex"
 url = "http://www.muchsync.org/src/"
 regex = "muchsync-([0-9.]+)\\.tar\\.gz"
+
+# Follows commits: the last tag, v2.0 (2026-09), lacks many fixes made since.
+# It reports YYYYMMDD.HHMMSS; compare the date with the start of VERSION.
+[it87]
+source = "github"
+github = "frankcrawford/it87"

@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+    |-----handy-ruler------------------------------------------------------|
+it87: it87 (hwmon driver for ITE Super I/O chips)
+it87:
+it87: The out-of-tree version of the kernel's it87 driver. It reads fan
+it87: speeds, temperatures and voltages, and controls fans, on boards with
+it87: an ITE Super I/O chip, mostly Gigabyte ones. It supports chips the
+it87: kernel's own driver does not, such as the IT8688E and IT8696E.
+it87:
+it87: Rebuild this package every time you upgrade the kernel.
+it87:
+it87: Homepage: https://github.com/frankcrawford/it87
+it87:
